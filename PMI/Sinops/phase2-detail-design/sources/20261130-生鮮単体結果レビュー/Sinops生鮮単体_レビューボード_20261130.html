@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sinops生鮮｜単体テスト レビュー 2026-11-30</title>
+<style>
+  :root {
+    --navy: #1f4e79;
+    --teal: #2e75b6;
+    --green: #548235;
+    --orange: #c65911;
+    --gray: #666;
+    --line: #d9e2ec;
+    --bg: #f7f9fc;
+    --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: #222;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 24px 36px; }
+  header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  header .meta { margin: 6px 0 0; font-size: 13px; opacity: .9; }
+  header .badge {
+    background: rgba(255,255,255,.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  header .badge strong { display: block; font-size: 28px; line-height: 1.1; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .l { font-size: 12px; color: var(--gray); }
+  .kpi .v { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .kpi .s { font-size: 12px; color: var(--gray); margin-top: 4px; }
+  .ok .v { color: var(--green); }
+  .warn .v { color: var(--orange); }
+  .info .v { color: var(--teal); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+    border-left: 4px solid var(--navy);
+    padding-left: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #eef3f9; color: var(--navy); font-weight: 700; }
+  .c { text-align: center; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .t-done { background: #e2efda; color: var(--green); }
+  .t-rev { background: #fde9d9; color: var(--orange); }
+  .t-todo { background: #f2f2f2; color: #555; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  ul.tight { margin: 0; padding-left: 18px; }
+  ul.tight li { margin: 4px 0; font-size: 13px; }
+  .foot { margin-top: 8px; font-size: 12px; color: var(--gray); }
+  @media (max-width: 900px) {
+    .kpis, .grid2 { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+  @media print {
+    body { background: #fff; }
+    .wrap { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sinops（生鮮発注）単体テスト　レビュー</h1>
+      <p class="meta">用例の準備状況 ｜ 対象：発注勧告・入荷予定・発注スケジュール ｜ 2026/11/30</p>
+    </div>
+    <div class="badge">
+      <span style="font-size:12px;opacity:.85">用例</span>
+      <strong>125件</strong>
+      <span style="font-size:12px">実施前</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi ok"><div class="l">用例</div><div class="v">準備済</div><div class="s">125件。未確定は勧告の1件</div></div>
+    <div class="kpi warn"><div class="l">消化率</div><div class="v">0%</div><div class="s">125件とも未実施</div></div>
+    <div class="kpi info"><div class="l">合格率</div><div class="v">未算出</div><div class="s">実施がないため出さない</div></div>
+    <div class="kpi ok"><div class="l">不具合</div><div class="v">起票なし</div><div class="s">修正済／未修正の対象なし</div></div>
+  </div>
+
+  <section>
+    <h2>いま一言</h2>
+    <p style="margin:0;font-size:15px;">
+      単体の用例はそろっています。実施はこれからで、消化率は0％、不具合の起票はありません。
+      入荷実績は対象外、Layer③の単体は未着手（計画は12/16以降）です。
+      発注スケジュールは設計書1.6とSQLに合わせ済みです。勧告の担当CDと、入荷予定のSII・伝票番号は、用例が現行設計とまだ違います。
+    </p>
+  </section>
+
+  <section>
+    <h2>IF別</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>IF</th><th class="c">用例</th><th class="c">未確定</th><th class="c">未実施</th><th class="c">消化率</th><th>備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>発注勧告</td>
+          <td class="c">48</td><td class="c">1</td><td class="c">48</td><td class="c">0%</td>
+          <td>Layer⓪ 27、GCS→dborder 21。サマリ表は21件しか集計していない</td>
+        </tr>
+        <tr>
+          <td>入荷予定（PC,CK込）</td>
+          <td class="c">37</td><td class="c">0</td><td class="c">37</td><td class="c">0%</td>
+          <td>表紙の基準設計は Ver 1.3。SIIと伝票番号は現行設計と不一致</td>
+        </tr>
+        <tr>
+          <td>発注スケジュール</td>
+          <td class="c">40</td><td class="c">0</td><td class="c">40</td><td class="c">0%</td>
+          <td>版2.0。設計書 Ver 1.6 と 02_PC・CK_SQL に改訂済み</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>発注勧告</h2>
+      <ul class="tight">
+        <li>ENDを確認してから着手。上限超過は中断</li>
+        <li>当日は1本だけ採用。0件は通知しない</li>
+        <li>数量は換算しない。同一キーは更新</li>
+        <li>着地は dborder。EOBには入れない</li>
+      </ul>
+    </section>
+    <section>
+      <h2>入荷予定</h2>
+      <ul class="tight">
+        <li>PC/CKと非PC/CKを1ファイルにしてからzip</li>
+        <li>非PC/CKは発注入力日＝前日のみ</li>
+        <li>0件は空ファイル＋END。通知しない</li>
+        <li>便は固定1。数量はバラのまま</li>
+      </ul>
+    </section>
+    <section>
+      <h2>発注スケジュール</h2>
+      <ul class="tight">
+        <li>納品窓は当日−7日〜＋28日（36日）</li>
+        <li>理想LTは02:30未満で＋1。1未満は1</li>
+        <li>店999は西友店舗リストへ展開。個店優先</li>
+        <li>抽出失敗は全体中断。削除フラグは更新しない</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>設計と用例の差分（実施前に揃えたい点）</h2>
+    <table>
+      <thead>
+        <tr><th>IF</th><th>用例</th><th>用例の期待</th><th>現行設計</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>発注勧告</td><td>UT-DB-015</td>
+          <td>担当CDは未確定</td>
+          <td>固定 99990038</td>
+        </tr>
+        <tr>
+          <td>入荷予定</td><td>UT-L1-010</td>
+          <td>SIIは店・DIV・仕入先・納品日の4キー</td>
+          <td>店・DIV・納品日のみ</td>
+        </tr>
+        <tr>
+          <td>入荷予定</td><td>UT-L1-011</td>
+          <td>不一致はT-1を入れて継続</td>
+          <td>除外し、UNMATCHEDに残す</td>
+        </tr>
+        <tr>
+          <td>入荷予定</td><td>UT-L1-008／009</td>
+          <td>伝票Noは12桁。000999999999の次は000100000001</td>
+          <td>10桁。0100000001〜0999999999。次は0100000001</td>
+        </tr>
+        <tr>
+          <td>発注スケジュール</td><td>UT-L1-022</td>
+          <td>展開後の店舗コードは6桁</td>
+          <td>SQLの出力は4桁</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="foot">未確定のまま：通常側5入力の列定義（D01）、有効開始日・終了日（D10）。店999の西友店舗リスト展開は、用例と設計で一致しています。</p>
+  </section>
+</div>
+</body>
+</html>

@@ -44,8 +44,8 @@
 | 09 | haiki.txt | 廃棄情報 | トラン | 基幹→Sinops | 同上 | － | Sinops-R 差分 | |
 | 10 店 | zaiko_shusei.txt | 在庫修正（店舗） | トラン | 基幹→Sinops | 同上 | － | Sinops-R 差分 | |
 | 10 センター | zaiko_shusei_dc.txt（仮） | 在庫修正（センター） | トラン | 基幹→Sinops | 同上 | － | **－** | Layer3 は店舗分に内包 |
-| 11 | nyuka.txt | 入荷実績 | トラン | 基幹→Sinops | 同上 | － | Sinops-R 差分 | 便区分の付与 |
-| 12 | nyuka_yotei.txt | 入荷予定 | トラン | 基幹→Sinops | 同上 | － | Sinops-R 差分 | 便区分の付与 |
+| 11 | nyuka.txt | 入荷実績 | トラン | 基幹→Sinops | 同上 | － | Sinops-R 差分 | 抽出＝ALLSIRE_MEISAI。便区分＝固定値 1（DD済） |
+| 12 | nyuka_yotei.txt | 入荷予定 | トラン | 基幹→Sinops | 同上 | － | Sinops-R 差分 | 抽出＝発注伝票明細。便区分＝固定値 1（DD済） |
 | 13 | sii.txt | 発注スケジュール | マスタ | 基幹→Sinops | 当日以降全件 21 日／02:00 | INTAKE_SII 洗替 | Sinops-R 洗替 | |
 | 14 | location_history.txt | 棚割明細 | マスタ | **双方向** | 当日以降全件／02:00 受送信 | INTAKE_LOCATION_HISTORY 洗替 | Sinops-R 洗替 | |
 | 15 | shinshohin_zaiko.txt（仮） | 新商品用在庫 | トラン | 基幹→Sinops | 新規。西友 DWH 棚割＋TRIAL MD マスタ | －（14 の Intake 参照） | Sinops-R 差分 | |

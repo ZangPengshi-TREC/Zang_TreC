@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-10-05T00:00:00.000Z" agent="Composer" version="22.1.0" type="device" pages="1">
+  <diagram id="df-011" name="Sinops-IF-011_入荷実績">
+    <mxGraphModel dx="1400" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0"><root>
+      <mxCell id="0"/><mxCell id="1" parent="0"/>
+      <mxCell id="title" value="Sinops-IF-011_入荷実績　Data Flow（往路）" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontStyle=1;fontFamily=Arial;fontColor=#1F4E79;" vertex="1" parent="1"><mxGeometry x="20" y="8" width="1000" height="28" as="geometry"/></mxCell>
+      <mxCell id="lane_t" value="" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fontFamily=Arial;fontSize=14;fillColor=#dae8fc;strokeColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="15" y="40" width="1260" height="280" as="geometry"/></mxCell>
+      <mxCell id="lane_g" value="" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fontFamily=Arial;fontSize=14;fillColor=#d5e8d4;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1285" y="40" width="370" height="280" as="geometry"/></mxCell>
+      <mxCell id="lane_s" value="" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fontFamily=Arial;fontSize=14;fillColor=#f8cecc;strokeColor=#d7817e;" vertex="1" parent="1"><mxGeometry x="15" y="350" width="1640" height="420" as="geometry"/></mxCell>
+      <mxCell id="lab_trial" value="TRIAL" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontColor=#1F4E79;fontSize=14;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="25" y="45" width="80" height="24" as="geometry"/></mxCell>
+      <mxCell id="lab_gcs_lane" value="GCS" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontColor=#548235;fontSize=14;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1295" y="45" width="60" height="24" as="geometry"/></mxCell>
+      <mxCell id="lab_azure" value="西友 Azure" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontColor=#C00000;fontSize=14;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="25" y="355" width="120" height="24" as="geometry"/></mxCell>
+
+      <mxCell id="sys_src" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="40" y="90" width="220" height="200" as="geometry"/></mxCell>
+      <mxCell id="cyl_src" value="ALLSIRE&lt;br&gt;_MEISAI" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="90" y="125" width="100" height="120" as="geometry"/></mxCell>
+      <mxCell id="lab_exist1" value="既存" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="260" y="155" width="60" height="30" as="geometry"/></mxCell>
+      <mxCell id="lab_src" value="抽出元" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="250" y="190" width="80" height="30" as="geometry"/></mxCell>
+
+      <mxCell id="sys_if" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="420" y="90" width="220" height="200" as="geometry"/></mxCell>
+      <mxCell id="proc_if" value="IF処理&lt;br&gt;SCMクラウド機" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fontSize=14;fontFamily=Arial;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="450" y="145" width="160" height="80" as="geometry"/></mxCell>
+      <mxCell id="lab_l1a" value="Layer①" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#FF0000;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="340" y="155" width="70" height="30" as="geometry"/></mxCell>
+      <mxCell id="lab_new1" value="新規" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="350" y="190" width="50" height="30" as="geometry"/></mxCell>
+
+      <mxCell id="sys_out" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="740" y="90" width="240" height="200" as="geometry"/></mxCell>
+      <mxCell id="doc_out" value="nyuka_YYYYMMDDhhmmss.txt&lt;br&gt;便区分=固定値1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="780" y="135" width="160" height="100" as="geometry"/></mxCell>
+      <mxCell id="lab_l1b" value="Layer①" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#FF0000;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="660" y="155" width="70" height="30" as="geometry"/></mxCell>
+      <mxCell id="lab_new2" value="新規" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="670" y="190" width="50" height="30" as="geometry"/></mxCell>
+
+      <mxCell id="sys_link" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1340" y="90" width="260" height="200" as="geometry"/></mxCell>
+      <mxCell id="doc_in" value="nyuka.txt&lt;br&gt;→ nyuka_YYYYMMDDhhmmss.txt" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1385" y="135" width="170" height="100" as="geometry"/></mxCell>
+      <mxCell id="lab_link" value="西友連携GCS" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#548235;fontSize=13;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="1385" y="95" width="160" height="24" as="geometry"/></mxCell>
+
+      <mxCell id="sys_file" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="40" y="480" width="220" height="220" as="geometry"/></mxCell>
+      <mxCell id="doc_recv" value="nyuka_YYYYMMDDhhmmss.txt&lt;br&gt;受信" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="70" y="530" width="160" height="100" as="geometry"/></mxCell>
+      <mxCell id="lab_l3f" value="Layer③" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#009900;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="270" y="545" width="80" height="30" as="geometry"/></mxCell>
+      <mxCell id="lab_newf" value="新規" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="280" y="585" width="60" height="30" as="geometry"/></mxCell>
+
+      <mxCell id="sys_dss3" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="420" y="480" width="220" height="220" as="geometry"/></mxCell>
+      <mxCell id="proc_dss3" value="DataSpider&lt;br&gt;連携ジョブ" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fontSize=16;fontFamily=Arial;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="450" y="545" width="160" height="80" as="geometry"/></mxCell>
+      <mxCell id="lab_l3a" value="Layer③" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#009900;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="340" y="545" width="80" height="30" as="geometry"/></mxCell>
+      <mxCell id="lab_new3" value="新規" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="350" y="585" width="60" height="30" as="geometry"/></mxCell>
+
+      <mxCell id="sys_sinops" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="740" y="480" width="220" height="220" as="geometry"/></mxCell>
+      <mxCell id="cyl_sinops" value="Sinops&lt;br&gt;入荷実績" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="790" y="520" width="110" height="130" as="geometry"/></mxCell>
+      <mxCell id="lab_exist2" value="既存" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="970" y="560" width="60" height="30" as="geometry"/></mxCell>
+
+      <mxCell id="sys_l2na" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1100" y="480" width="220" height="220" as="geometry"/></mxCell>
+      <mxCell id="txt_l2" value="Layer②&lt;br&gt;対象外&lt;br&gt;（トラン）" style="text;html=1;align=center;fontSize=14;fontFamily=Arial;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="1140" y="545" width="140" height="90" as="geometry"/></mxCell>
+
+      <mxCell id="sys_dss_up" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#ECECFF;strokeColor=#9370DB;fontFamily=Arial;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1380" y="480" width="220" height="220" as="geometry"/></mxCell>
+      <mxCell id="proc_pull" value="DataSpider&lt;br&gt;（配置のみ）" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fontSize=16;fontFamily=Arial;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="1410" y="545" width="160" height="80" as="geometry"/></mxCell>
+      <mxCell id="lab_l3c" value="Layer③" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#009900;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="1300" y="545" width="80" height="30" as="geometry"/></mxCell>
+      <mxCell id="lab_new5" value="新規" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontColor=#3035FC;fontSize=14;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="1310" y="585" width="60" height="30" as="geometry"/></mxCell>
+
+      <mxCell id="e1" value="抽出" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="cyl_src" target="proc_if"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e2" value="変換" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="proc_if" target="doc_out"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e3" value="配置" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="doc_out" target="doc_in"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e4" value="西友連携GCS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="doc_in" target="doc_recv"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e5" value="取得" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="doc_recv" target="proc_dss3"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e6" value="差分取込" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="proc_dss3" target="cyl_sinops"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      <mxCell id="legend" value="Layer①　ALLSIRE_MEISAI → SCM連携クラウド機 → 西友連携GCS（変換あり・便区分固定値1・新規）&lt;br&gt;Layer②　対象外&lt;br&gt;Layer③　西友連携GCS → DataSpider → Sinops 入荷実績（全フィールド通過・新規）&lt;br&gt;往路。型変換は Layer①。ソース便コードは参照しない。" style="text;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;align=left;" vertex="1" parent="1"><mxGeometry x="20" y="790" width="900" height="120" as="geometry"/></mxCell>
+    </root></mxGraphModel>
+  </diagram>
+</mxfile>
