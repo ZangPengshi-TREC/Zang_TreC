@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sinops生鮮｜単体テスト結果レビュー 2026/12/02・15分版</title>
+<style>
+:root{--navy:#1f4e79;--blue:#2e75b6;--orange:#ad4e0a;--bg:#f7f9fc;--text:#253247;--muted:#526176;--line:#d9e2ec;--pale:#eaf1f8;--warn:#fff8f0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Yu Gothic","Hiragino Sans",Meiryo,sans-serif;font-size:20px;line-height:1.65}
+a{color:var(--navy);text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:var(--blue)}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:3px}
+.skip{position:absolute;top:-100px;left:16px;background:white;padding:10px;z-index:3}.skip:focus{top:12px}
+.wrap{max-width:1540px;margin:auto;padding:28px 32px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:24px 30px;background:var(--navy);color:white;border-radius:12px}
+h1{font-size:clamp(26px,2.2vw,36px);line-height:1.4;margin:0}.topbar p{margin:8px 0 0;font-size:17px}.meeting{flex-shrink:0;text-align:right;font-size:17px}.meeting strong{display:block;font-size:32px}
+.layout{display:grid;grid-template-columns:246px minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+aside{position:sticky;top:20px;min-width:0}.nav-title{margin:0 0 10px;font-size:18px;color:var(--navy);font-weight:700}
+nav ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}nav a{display:flex;gap:10px;text-decoration:none;background:white;border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:16px;line-height:1.45}nav a:hover{background:var(--pale)}.nav-no{color:var(--blue);font-weight:700;flex:0 0 24px}.nav-foot{font-size:15px;color:var(--muted);margin-top:14px}.nav-foot a{display:block;margin:6px 0}
+main{min-width:0}section{background:white;border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin-bottom:22px;scroll-margin-top:20px}
+.slide-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:16px;margin-bottom:12px}.page{font-weight:700;color:var(--blue)}
+h2{color:var(--navy);font-size:clamp(24px,2vw,30px);line-height:1.45;margin:0 0 20px}h3{color:var(--navy);font-size:21px;margin:0 0 8px}p{margin:0 0 12px;overflow-wrap:break-word}p:last-child{margin-bottom:0}
+.lead{background:var(--pale);border-left:5px solid var(--blue);padding:16px 20px;font-size:22px;line-height:1.6;margin-bottom:20px}.lead strong{color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid>article{min-width:0;border:1px solid var(--line);border-radius:8px;padding:18px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+ul{padding-left:24px;margin:8px 0}li+li{margin-top:8px}.note{font-size:17px;color:var(--muted);margin-top:12px}.ids{display:block;font-size:16px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.tag{display:inline-block;font-size:16px;font-weight:700;color:var(--navy);background:var(--pale);padding:3px 10px;border-radius:5px;margin-bottom:12px}.tag.pending{background:#eef1f4;color:var(--muted)}
+.notice{background:var(--warn);border:1px solid #e5c8a9;border-left:5px solid var(--orange);border-radius:5px;padding:16px 20px;margin-top:18px;font-size:19px}.notice strong{color:var(--orange)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.kpi{border:1px solid var(--line);border-radius:8px;padding:15px 18px}.kpi .label{font-size:17px;color:var(--muted)}.kpi .value{font-size:36px;font-weight:700;color:var(--blue);line-height:1.3}.kpi .formula{font-size:16px;color:var(--muted);margin-top:6px}.kpi.warning .value{color:var(--orange)}
+.table-wrap{overflow-x:auto;max-width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;margin:16px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:18px}caption{text-align:left;padding:12px 14px;font-weight:700;color:var(--navy);background:#f5f8fb}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}thead th{background:var(--pale);color:var(--navy);font-size:17px}tbody th{color:var(--navy);font-weight:700}tbody tr:last-child>*{border-bottom:0}.results{min-width:900px}.results th:not(:first-child),.results td{text-align:center;white-space:nowrap}.total{background:#f0f5fa;font-weight:700}.detail-table{min-width:760px}.detail-table th:first-child{width:23%}.detail-table td{overflow-wrap:break-word}.scroll-hint{display:none;font-size:16px;color:var(--muted);margin:10px 0 0}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.states>div{background:var(--pale);padding:16px;border-radius:8px}.states dt{font-weight:700;color:var(--navy)}.states dd{margin:8px 0 0;font-size:19px}.states small{display:block;font-size:16px;color:var(--muted);margin-top:6px}
+.requests{padding-left:28px;margin:0}.requests>li{padding:14px 0 18px 8px}.requests>li+li{border-top:1px solid var(--line)}.requests strong{color:var(--navy);font-size:22px}.requests p{margin:8px 0 0;font-size:19px}
+.sources{padding:16px 6px 0;color:var(--muted);font-size:16px;border-top:1px solid var(--line)}.sources p{margin-bottom:10px}.sources strong{color:var(--navy)}.back{display:block;margin-top:14px;font-size:17px}
+@media(min-width:1700px){body{font-size:21px}.wrap{max-width:1640px}.layout{grid-template-columns:260px minmax(0,1fr)}section{padding:30px 34px}table{font-size:19px}}
+@media(max-width:1100px){.topbar{align-items:flex-start;flex-direction:column;gap:12px}.meeting{text-align:left}.wrap{padding:20px}.layout{grid-template-columns:205px minmax(0,1fr);gap:16px}section{padding:22px}.grid.three{grid-template-columns:1fr}.scroll-hint{display:block}.kpi{padding:12px}.kpi .value{font-size:32px}}
+@media(max-width:800px){body{font-size:19px}.topbar{align-items:flex-start;flex-direction:column;gap:12px;padding:22px}.meeting{text-align:left}.meeting strong{display:inline;margin-right:10px;font-size:26px}.layout{grid-template-columns:minmax(0,1fr)}aside{position:static}nav ol{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-foot{display:flex;flex-wrap:wrap;gap:8px 18px}.grid,.states{grid-template-columns:1fr}.lead{font-size:21px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .kpi:last-child{grid-column:1/-1}.slide-meta{font-size:16px}section{scroll-margin-top:12px}}
+@media(max-width:480px){.wrap{padding:12px}.topbar{padding:18px}.topbar p{font-size:16px}section{padding:18px 15px}h2{font-size:24px}.lead{padding:13px 14px}.kpis{gap:9px}.kpi .value{font-size:30px}.kpi .formula{font-size:16px}nav a{font-size:16px;padding:9px 8px}.nav-no{flex-basis:22px}.notice{padding:14px}.requests strong{font-size:21px}.requests p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:white;font-size:15px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap{padding:0;max-width:none}.topbar,aside,.skip,.back,.scroll-hint{display:none}.layout{display:block;margin:0}section{break-before:page;border:0;padding:0;margin:0}section:first-child{break-before:auto}h2{font-size:26px}.lead{font-size:19px}.table-wrap{overflow:visible}.results,.detail-table{min-width:0}table{font-size:14px}th,td{padding:8px}thead th{font-size:14px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi .value{font-size:28px}.sources{break-before:page;font-size:13px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#s01">本文へ移動</a>
+<div class="wrap">
+<header class="topbar" id="top">
+  <div><h1>Sinops生鮮｜単体テスト結果レビュー</h1><p>Phase2 · 発注勧告／入荷予定／発注スケジュール · 2026/12/02</p></div>
+  <div class="meeting"><strong>15分 / 12ページ</strong>質疑応答は別枠</div>
+</header>
+<div class="layout">
+<aside>
+  <p class="nav-title">レビューの流れ</p>
+  <nav aria-label="PPTに対応する12章のナビゲーション"><ol>
+    <li><a href="#s01"><span class="nav-no">01</span>単体テスト結果レビュー</a></li>
+    <li><a href="#s02"><span class="nav-no">02</span>レビュー範囲と判定の前提</a></li>
+    <li><a href="#s03"><span class="nav-no">03</span>実施結果サマリ</a></li>
+    <li><a href="#s04"><span class="nav-no">04</span>テスト率・bug率の定義</a></li>
+    <li><a href="#s05"><span class="nav-no">05</span>発注勧告：Layer⓪のテスト結果</a></li>
+    <li><a href="#s06"><span class="nav-no">06</span>発注勧告：DB取込の未検証範囲</a></li>
+    <li><a href="#s07"><span class="nav-no">07</span>入荷予定：主要テストと保留事項</a></li>
+    <li><a href="#s08"><span class="nav-no">08</span>発注スケジュール：40件の確認ポイント</a></li>
+    <li><a href="#s09"><span class="nav-no">09</span>不具合KK-01：修正・再テストの確認</a></li>
+    <li><a href="#s10"><span class="nav-no">10</span>残テストと遺留リスク</a></li>
+    <li><a href="#s11"><span class="nav-no">11</span>設計・期待結果の整合</a></li>
+    <li><a href="#s12"><span class="nav-no">12</span>ご確認いただきたい3点</a></li>
+  </ol></nav>
+  <div class="nav-foot"><span>添付3仕様書の結果記録を使用</span><a href="./Sinops生鮮単体_レビュー_20261202_15分版.pptx">対応するPPT</a><a href="./Sinops生鮮単体_レビュー话术_20261202_15分版.html">ページ別の説明話術（中日・振り仮名）</a></div>
+</aside>
+<main>
+<section id="s01" data-slide="1" data-duration="30" aria-labelledby="h01">
+  <div class="slide-meta"><span class="page">PPT 01 / 12</span><span>目安時間 0:30（30秒） · 累計 00:30</span></div>
+  <h2 id="h01">単体テスト結果レビュー</h2>
+  <p class="lead"><strong>実施結果・主要テスト・不具合処置・残リスクを確認する。</strong><br>現時点では「単体全体の完了」「修正・再テスト完了」は確認できません。</p>
+  <div class="grid three">
+    <article><h3>結果を見る</h3><p>126件中56件をOK／NG判定。消化率と合格率を区別。</p></article>
+    <article><h3>検証の境界を見る</h3><p>記録OKと、DB・GCSまでの実証は別。</p></article>
+    <article><h3>次の判断を揃える</h3><p>基準、NG・無効の扱い、残68件の完了条件を確認。</p></article>
+  </div>
+</section>
+<section id="s02" data-slide="2" data-duration="45" aria-labelledby="h02">
+  <div class="slide-meta"><span class="page">PPT 02 / 12</span><span>目安時間 0:45（45秒） · 累計 01:15</span></div>
+  <h2 id="h02">レビュー範囲と判定の前提</h2>
+  <div class="grid">
+    <article><h3>対象と集計</h3><ul><li>発注勧告49件、入荷予定37件、スケジュール40件。</li><li>04_テストケースの<strong>ケースIDがある行だけ</strong>を集計。</li><li>元サマリの勧告Layer⓪漏れ・予定の無効2件漏れを補正。</li></ul></article>
+    <article><h3>報告できることの限界</h3><ul><li>OKは資料の記録。実行ログ・出力ファイル自体は未取得。</li><li>入荷実績／Layer②は対象外。</li><li>Layer③の結果は添付に含まれない。未着手とは判断しない。</li></ul></article>
+  </div>
+  <div class="notice"><strong>全フローの実証済みとは報告しない。</strong> WBS 80%は作業進捗であり、今回のケース消化率ではありません。</div>
+</section>
+<section id="s03" data-slide="3" data-duration="75" aria-labelledby="h03">
+  <div class="slide-meta"><span class="page">PPT 03 / 12</span><span>目安時間 1:15（75秒） · 累計 02:30</span></div>
+  <h2 id="h03">実施結果サマリ</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="label">判定済み／全ケース</div><div class="value">56 / 126</div><div class="formula">OK55＋NG1</div></div>
+    <div class="kpi"><div class="label">消化率</div><div class="value">44.4%</div><div class="formula">56 ÷ 126</div></div>
+    <div class="kpi"><div class="label">判定済みの合格率</div><div class="value">98.2%</div><div class="formula">55 ÷ 56</div></div>
+  </div>
+  <p class="scroll-hint">表を左右にスクロールすると、すべての列を確認できます。</p>
+  <div class="table-wrap" role="region" aria-label="IF別実施結果のスクロール表" tabindex="0">
+    <table class="results"><caption>IF別実施結果（無効2件も母数に含む）</caption>
+      <thead><tr><th scope="col">対象</th><th scope="col">ケース数</th><th scope="col">OK</th><th scope="col">NG</th><th scope="col">保留</th><th scope="col">無効</th><th scope="col">未実施</th><th scope="col">消化率</th><th scope="col">合格率</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">発注勧告</th><td>49</td><td>24</td><td>1</td><td>1</td><td>0</td><td>23</td><td>51.0%</td><td>96.0%</td></tr>
+        <tr><th scope="row">入荷予定</th><td>37</td><td>31</td><td>0</td><td>4</td><td>2</td><td>0</td><td>83.8%</td><td>100%</td></tr>
+        <tr><th scope="row">発注スケジュール</th><td>40</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td><td>0%</td><td>―</td></tr>
+        <tr class="total"><th scope="row">合計</th><td>126</td><td>55</td><td>1</td><td>5</td><td>2</td><td>63</td><td>44.4%</td><td>98.2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">発注勧告49件＝Layer⓪ 28件＋DB取込21件。入荷予定はPC・CK込み。</p>
+  <div class="notice"><strong>残テスト68件＝未実施63＋保留5。</strong> NG1件の処置・無効2件の承認は、この68件とは別に管理します。</div>
+</section>
+<section id="s04" data-slide="4" data-duration="75" aria-labelledby="h04">
+  <div class="slide-meta"><span class="page">PPT 04 / 12</span><span>目安時間 1:15（75秒） · 累計 03:45</span></div>
+  <h2 id="h04">テスト率・bug率の定義</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="label">テスト率＝消化率</div><div class="value">44.4%</div><div class="formula">（OK55＋NG1）÷ 全126件</div></div>
+    <div class="kpi warning"><div class="label">主bug率＝不具合票登録率</div><div class="value">1.8%</div><div class="formula">登録1票 ÷ 判定済み56件</div></div>
+    <div class="kpi warning"><div class="label">修正／再テスト完了率</div><div class="value">判定不可</div><div class="formula">根拠がなく、0%とも100%とも言えない</div></div>
+  </div>
+  <ul><li><strong>NG率：</strong>NG1件 ÷ 判定済み56件＝1.8%。票登録率とは別概念で、今回は同値。</li><li><strong>合格率：</strong>OK55件 ÷ 判定済み56件＝98.2%。全体の完了率ではない。</li><li><strong>票完了率：</strong>完了1票 ÷ 登録1票＝100%。コード修正・再テスト完了率ではない。</li></ul>
+  <p class="note">補足：全126件を分母にしたNG／票の割合は各1 ÷ 126＝0.8%。主要bug率には使わない。保留・無効は消化に含めず、無効は正式な除外承認前には母数から削除しない。</p>
+  <div class="notice"><strong>1.8%は確定した実装不具合率ではない。</strong> KK-01には業務対象外との説明があり、処置の妥当性を確認します。許容率の閾値（しきいち）は設定しません。</div>
+</section>
+<section id="s05" data-slide="5" data-duration="90" aria-labelledby="h05">
+  <div class="slide-meta"><span class="page">PPT 05 / 12</span><span>目安時間 1:30（90秒） · 累計 05:15</span></div>
+  <h2 id="h05">発注勧告：Layer⓪のテスト結果</h2>
+  <p class="lead"><strong>28件＝OK24＋NG1＋保留1＋未実施2。</strong><br>Layer⓪判定率25/28＝89.3%、合格率24/25＝96.0%。<br>勧告全体49件の消化率は51.0%です。</p>
+  <div class="grid">
+    <article><span class="tag">記録OK：開始・入力</span><ul><li>END着手、10分リトライ、3回上限で中断。<span class="ids">UT-L0-001／002／003</span></li><li>採用入力1本・LAST_SUB正常取得。<span class="ids">004／009</span></li><li>空データ・欠落・破損gzを検知。<span class="ids">010／011／012</span></li></ul></article>
+    <article><span class="tag">記録OK：変換・再実行</span><ul><li>店・JAN先頭0・仕入先マスタ、バラ直接数量、日付無変換。<span class="ids">005／006／007／008／013</span></li><li>DIV・ZONE・logic、Ordertype、不正値・必須・layout。<span class="ids">014／016／018、020／021／022、023〜026</span></li><li>同日全件洗替（あらいがえ）再実行。<span class="ids">031</span></li></ul></article>
+  </div>
+  <div class="notice"><strong>未検証：</strong>027 正常GCS配置、030 配置失敗の検知・中断は未実施。032 大量件数・リソース安定性は保留（理由・期限未記載）。NGの022NはKK-01で確認します。</div>
+  <p class="note">上記のOKは、GCS配置やDB書込みまで正常であることの証明ではありません。</p>
+</section>
+<section id="s06" data-slide="6" data-duration="60" aria-labelledby="h06">
+  <div class="slide-meta"><span class="page">PPT 06 / 12</span><span>目安時間 1:00（60秒） · 累計 06:15</span></div>
+  <h2 id="h06">発注勧告：DB取込の未検証範囲</h2>
+  <p class="lead"><strong>GCS→dborder：21件すべて未実施。</strong><br>最終書込先はEOBではなくdborder。値・書込み・重複防止の実結果が必要です。</p>
+  <p class="scroll-hint">確認範囲の表は左右にスクロールできます。</p>
+  <div class="table-wrap" role="region" aria-label="DB取込の未実施範囲" tabindex="0">
+    <table class="detail-table"><caption>DB取込：待ちの主要確認点（UT-DB）</caption><thead><tr><th scope="col">確認群</th><th scope="col">主要テスト</th><th scope="col">ケースID</th></tr></thead><tbody>
+      <tr><th scope="row">到着・変換</th><td>gz到着／待機／上限、コード変換、JAN13桁の先頭0・最大桁。</td><td>001／002／003、007／008</td></tr>
+      <tr><th scope="row">数量・日付・固定値</th><td>数量NULL、datetime・うるう日／月末／年末・不正日付、固定／NULL／登録日、UserCD 99990038、バラは×1000しない、0〜99999999・不正数量。</td><td>009／011〜018</td></tr>
+      <tr><th scope="row">DB書込み・復旧</th><td>INSERT／UPDATE、当日同一キーはLAST優先、DB切断・権限不足、冪等（べきとう）な再実行。</td><td>019／020／021、023／024／025</td></tr>
+    </tbody></table>
+  </div>
+  <p class="note">UT-DB-006の約25万件・20MBはテスト想定であり、性能測定の実績ではありません。担当CD期待値は更新済みでも、実行結果は未確認です。</p>
+</section>
+<section id="s07" data-slide="7" data-duration="105" aria-labelledby="h07">
+  <div class="slide-meta"><span class="page">PPT 07 / 12</span><span>目安時間 1:45（105秒） · 累計 08:00</span></div>
+  <h2 id="h07">入荷予定：主要テストと保留事項</h2>
+  <p class="lead"><strong>37件＝OK31＋保留4＋無効2。NG記録なし。</strong><br>消化率83.8%。NG票がないことは、未検証のリスクがないことを意味しません。</p>
+  <div class="grid">
+    <article><span class="tag">記録OK：項目と統合</span><ul><li>店・JANマスタ／西友フィルタ、伝票10桁・0100000001〜0999999999の上限循環、便固定1。<span class="ids">UT-L1-006／007、008／009、012／025</span></li><li>前日フィルタ、整数バラ／99999999、入荷日優先・補完・形式。<span class="ids">014／018、022／023、035／036／037</span></li><li>PC・CKと単品統合、店×伝票×商品×発注日の同キー数量合算、異キー分離、ZIP→END、再実行。<span class="ids">026／027、028／041、029／031</span></li></ul></article>
+    <article><span class="tag pending">保留4件：移管は未承認</span><ul><li>001：tr_produceplan抽出・3キー集計・センター→仕入先。</li><li>002：T−1含む／以前除外・f_del。</li><li>033：qy同一キー数量合算。</li></ul><p class="note">上記3件の備考：DBGET開発中・連携テスト時に検証。</p><ul><li>030：GCSアップロード失敗時の中断／END抑止。</li></ul><p class="note">備考：西友GCS開発中・連携テスト時に検証。</p></article>
+  </div>
+  <div class="notice"><strong>既存OKの再確認：</strong>010／011はSII発注日取得・UNMATCHED除外にOK記録。ただし設計3キーに対しケースは4キーで、設計適合を確定できません。</div>
+  <p class="note"><strong>無効005／020：</strong>必須欠落・非数値・不正日付等を「当該状況は発生しない」としたもの。便の元データ欠落は固定1仕様と分離し、入力契約・保証条件・ケース書直しと除外承認を確認します。</p>
+</section>
+<section id="s08" data-slide="8" data-duration="90" aria-labelledby="h08">
+  <div class="slide-meta"><span class="page">PPT 08 / 12</span><span>目安時間 1:30（90秒） · 累計 09:30</span></div>
+  <h2 id="h08">発注スケジュール：40件の確認ポイント</h2>
+  <p class="lead"><strong>40件すべて未実施。準備済みのケース≠合格。</strong><br>以下は実績ではなく、これから検証する範囲です。</p>
+  <p class="scroll-hint">通常側・PC/CK・配信制御の表は左右にスクロールできます。</p>
+  <div class="table-wrap" role="region" aria-label="発注スケジュールの待ちのテスト範囲" tabindex="0">
+    <table class="detail-table"><caption>主要確認点（UT-L1）</caption><thead><tr><th scope="col">確認群／ID</th><th scope="col">確認する条件</th><th scope="col">重点</th></tr></thead><tbody>
+      <tr><th scope="row">入力・通常側<br><span class="ids">001〜003、004〜014</span></th><td>上流5入力／END／timeout。階層6〜11の各6パターン、多部門の最頻値、休日、当日〜＋21の22日、月末／年末／うるう日。</td><td>優先6＜7＜8＜9＜10＜11。日曜1・便1・DIV4。空txt＋ZIP／END。</td></tr>
+      <tr><th scope="row">PC・CK<br><span class="ids">016〜026、022／022-01</span></th><td>SQL基準の36日窓（−7〜＋28）。店999または1500超を抽出、1500／1501境界。02:29:59／02:30:00、LT最小1、Bin0除外／最終便1。</td><td>採用順：件数DESC→理想LT DESC→BasicLockDays DESC→LockTime昇順。Layer①店999展開、個店同キー／曜日優先。期待6桁とSQL4桁の段階別整合。</td></tr>
+      <tr><th scope="row">統合・配信・復旧<br><span class="ids">027〜030／030-01、031〜039</span></th><td>同キーはPC・CK優先、異DIV／納品日は併存。ZIP→END配置順、エラー時ジョブ全体中断、通知、0件は非エラー、再実行。</td><td>正常分だけ送信しない。032の最大6000万件・2.5GBは未測定のテスト想定。</td></tr>
+    </tbody></table>
+  </div>
+</section>
+<section id="s09" data-slide="9" data-duration="105" aria-labelledby="h09">
+  <div class="slide-meta"><span class="page">PPT 09 / 12</span><span>目安時間 1:45（105秒） · 累計 11:15</span></div>
+  <h2 id="h09">不具合KK-01：修正・再テストの確認</h2>
+  <p class="lead"><strong>唯一の登録票。12/1・重要度「低」。票は完了、ケースはNG。</strong><br>修正の有無は「資料上確認できない」。未修正と断定もしません。</p>
+  <div class="grid">
+    <article><h3>UT-L0-022N：票の記載</h3><ul><li>2ファイルで同じ5キー：JAN／店／仕入先／納品日／便1。</li><li>期待：LAST_SUB後行の数量20。票の実際値：LAST数量10。</li><li>現象：ファイルごとにinsseqがリセットされ、後行の順序を保持できない。</li></ul><p class="note">出力の実物・実行ログは未検証。実際値は票からの引用。</p></article>
+    <article><h3>完了理由と不足証拠</h3><ul><li>原因欄の回答：LASTは当日、LAST_SUBは翌日以降で納期が異なり、業務上同一キーは発生しない。</li><li>対応内容・修正者・修正日・再テスト・横展開（よこてんかい）の欄は空。</li><li>対象外根拠の承認または修正＋再テストの証拠が必要。</li></ul></article>
+  </div>
+  <dl class="states">
+    <div><dt>① 票のクローズ</dt><dd>完了 1 / 1<small>管理票の状態</small></dd></div>
+    <div><dt>② コード修正</dt><dd>確認できない<small>修正内容・日付の記載なし</small></dd></div>
+    <div><dt>③ 再テスト</dt><dd>確認できない<small>ケースはNGのまま</small></dd></div>
+  </dl>
+  <div class="notice"><strong>処理段階ごとの期待を合意：</strong>Layer⓪の022NはLAST_SUB後行、DB取込021はLAST優先（未実施）。非発生根拠を承認して対象外とするか、修正・再テストするかを確認。未承認の業務ロジックを選ばない。</div>
+</section>
+<section id="s10" data-slide="10" data-duration="90" aria-labelledby="h10">
+  <div class="slide-meta"><span class="page">PPT 10 / 12</span><span>目安時間 1:30（90秒） · 累計 12:45</span></div>
+  <h2 id="h10">残テストと遺留リスク</h2>
+  <p class="lead"><strong>残68件＝63未実施＋5保留。</strong><br>63＝勧告GCS2＋DB21＋スケジュール40。5＝予定4＋Layer⓪大量1。</p>
+  <p class="scroll-hint">リスクと完了証拠の表は左右にスクロールできます。</p>
+  <div class="table-wrap" role="region" aria-label="優先確認の提案と完了証拠" tabindex="0">
+    <table class="detail-table"><caption>優先確認（提案）：重大度・担当・期限は新たに設定していない</caption><thead><tr><th scope="col">遺留リスク</th><th scope="col">必要なアクション</th><th scope="col">完了を示す証拠</th></tr></thead><tbody>
+      <tr><th scope="row">最終DB／GCSの到達・失敗制御</th><td>未実施ケースを実行。失敗時の中断・END抑止まで確認。</td><td>ケースごとの結果、実行ログ、DB値／GCS出力・END有無。</td></tr>
+      <tr><th scope="row">DBGETの数量・日付／保留移管</th><td>予定4件の実施または連携移管条件を承認。大量件数1件は理由・計画を確認。</td><td>ケースID・担当・期限・移管先・完了条件の合意と実結果。</td></tr>
+      <tr><th scope="row">SII基準差・競合クローズ判断</th><td>既存OKを現行基準で再確認。KK-01と無効2件の処置を承認。</td><td>整合した期待・証拠。対象外根拠／承認、または修正＋再テスト。</td></tr>
+      <tr><th scope="row">性能・再実行／添付とWBS範囲差</th><td>未検証の負荷・重複防止を実行。未反映結果とWBSの対象範囲を確認。</td><td>実測・再実行結果、最新版ケース表、集計対象の対応。</td></tr>
+    </tbody></table>
+  </div>
+  <p class="note">NG1件の処置・無効2件の承認は残68件に含めない。大量件数の保留理由・期限は未記載。実績、担当、期限、重大度を推定して埋めません。</p>
+</section>
+<section id="s11" data-slide="11" data-duration="75" aria-labelledby="h11">
+  <div class="slide-meta"><span class="page">PPT 11 / 12</span><span>目安時間 1:15（75秒） · 累計 14:00</span></div>
+  <h2 id="h11">設計・期待結果の整合</h2>
+  <p class="scroll-hint">基準と最新状態の比較表は左右にスクロールできます。</p>
+  <div class="table-wrap" role="region" aria-label="現行設計と最新ケースの整合" tabindex="0">
+    <table class="detail-table"><caption>更新済み事項と残差分を分けて確認</caption><thead><tr><th scope="col">対象</th><th scope="col">現行基準／更新済み</th><th scope="col">残る差分・次の確認</th></tr></thead><tbody>
+      <tr><th scope="row">入荷予定<br>010／011</th><td>SIIは店・DIV・納品日の3キー（仕入先なし）。T−1補完せずUNMATCHEDへ除外。手順・期待の流れは更新済み。</td><td>ケースG／Jは4キーのままでOK。011の表題・Kの確認方法にはT−1／WARN、設計C56にも旧Fallback。G23／C51と合わせ、証拠を再確認。</td></tr>
+      <tr><th scope="row">スケジュール<br>022</th><td>SQL A4＋マッピングK17は店舗コード4桁。</td><td>999展開の期待は6桁001501／001502。SQL出力と最終出力の段階別に揃え、一律4桁へ変更しない。</td></tr>
+      <tr><th scope="row">勧告<br>DB015／L0-022N／DB021</th><td>UserCD期待99990038は更新済み。L0後行優先とDBのLAST優先は処理段階が異なる。</td><td>DB015・021は未実施、確認事項は確認中。衝突期待とKK-01の対象外判断を合意。</td></tr>
+      <tr><th scope="row">入荷予定<br>008／009</th><td>伝票10桁・0100000001〜0999999999・上限循環は更新済みでOK記録。</td><td>更新済みを全て未決とは扱わない。残る旧記載・確認事項を整える。</td></tr>
+    </tbody></table>
+  </div>
+  <p class="note">設計比較は再確認済みの同一版。入力契約、設計、ケース期待値、実結果の基準を一つに揃えます。</p>
+</section>
+<section id="s12" data-slide="12" data-duration="60" aria-labelledby="h12">
+  <div class="slide-meta"><span class="page">PPT 12 / 12</span><span>目安時間 1:00（60秒） · 累計 15:00</span></div>
+  <h2 id="h12">ご確認いただきたい3点</h2>
+  <ol class="requests" id="client-requests">
+    <li><strong>設計・期待結果・証拠の基準を統一</strong><p>SII 3キー、店舗コードの段階別桁数、衝突優先を合意。旧記載を整え、既存OKの証拠も現行基準で確認する。</p></li>
+    <li><strong>NG1件／無効2件の扱いを承認</strong><p>対象外なら非発生・入力保証の根拠と承認。必要なら修正＋再テスト。票の完了と修正完了を分ける。</p></li>
+    <li><strong>残68件の実施／移管計画を合意</strong><p>ケースID、担当、期限、完了条件、実結果の証拠を決める。移管は未承認、期限は未決。最新結果を添付へ反映し、単体完了の判断につなげる。</p></li>
+  </ol>
+  <p class="note">ここまで15分。質疑応答の待ち時間は含めていません。</p>
+  <a class="back" href="#s01">最初のページに戻る</a>
+</section>
+<footer class="sources" id="sources">
+  <p><strong>結果出典（ケースID行のみ）：</strong>単体テスト仕様書_生鮮発注勧告.xlsx（04_テストケース A5:U53／07_不具合管理 A4:L4／06_確認事項 A4:H5）、単体テスト仕様書_入荷予定(PC,CK込み) .xlsx（04_テストケース A5:U41）、単体テスト仕様書_発注スケジュール連携(Sinops) .xlsx（04_テストケース A5:U44）。12/1〜2の結果記録を含む添付版。</p>
+  <p><strong>設計比較：</strong>20261126-生鮮設計書訂正_設計回答：入荷予定 02_Layer①設計 G23・C51・C56、発注スケジュールS 02_PC・CK_SQL A4、05_項目マッピング(Layer①) K17。再確認済みの同一版を使用。</p>
+  <p>オフライン資料：外部画像・外部フォント・ライブラリ・ネットワーク処理なし。関連PPT／話術へのリンクは同じフォルダ内の相対パス。</p>
+</footer>
+</main>
+</div>
+</div>
+</body>
+</html>

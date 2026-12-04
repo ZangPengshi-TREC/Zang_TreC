@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sinops生鮮｜単体テスト結果レビュー 説明話術（中日対訳・振り仮名付き）</title>
+<style>
+:root{--navy:#1f4e79;--blue:#2e75b6;--orange:#ad4e0a;--bg:#f7f9fc;--text:#253247;--muted:#526176;--line:#d9e2ec;--pale:#eaf1f8;--ruby:#5b6b80;--fs:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Yu Gothic","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:16px;line-height:1.7}
+body.size-s{--fs:18px}
+body.size-l{--fs:23px}
+a{color:var(--navy);text-underline-offset:3px}
+a:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;top:-100px;left:16px;background:#fff;padding:10px;z-index:5}
+.skip:focus{top:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;background:var(--navy);color:#fff;padding:22px 30px;border-radius:0 0 14px 14px}
+.top .kicker{margin:0;font-size:14px;opacity:.85}
+.top h1{margin:4px 0 6px;font-size:clamp(24px,2.4vw,34px);line-height:1.55;font-weight:700}
+.top h1 rt{color:#b9cde2}
+.top .h1-sub{font-size:.6em;font-weight:500;margin-left:10px;opacity:.9}
+.top .meta{margin:0;font-size:14px;opacity:.9}
+.top rt{color:#b9cde2}
+.top-side{flex-shrink:0;display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;text-align:right}
+.top-side strong{font-size:26px;line-height:1.2}
+.top-side span{font-size:13px;opacity:.85}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:11px 30px;background:#fff;border-bottom:1px solid var(--line)}
+.control-group{display:flex;align-items:center;gap:6px}
+.control-label{font-size:13px;color:var(--muted)}
+.controls button{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.reading-note{max-width:1500px;margin:16px auto 0;padding:0 30px;font-size:14px;color:var(--muted)}
+.reading-note .box{background:#eef4fa;border:1px solid #cfe0f0;border-radius:9px;padding:12px 16px}
+.reading-note strong{color:var(--navy)}
+.reading-note p{margin:5px 0 0}
+.layout{max-width:1500px;margin:18px auto 0;padding:0 30px 36px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+aside{position:sticky;top:16px;min-width:0}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+nav a{display:flex;gap:9px;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:14px;line-height:1.45}
+nav a:hover{background:var(--pale)}
+nav a.active{background:var(--navy);border-color:var(--navy);color:#fff}
+nav .no{flex:0 0 22px;font-weight:700;color:var(--blue)}
+nav a.active .no{color:#c9d9ea}
+.nav-note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+main{min-width:0}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:20px;scroll-margin-top:16px}
+.page-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.page-no{font-weight:700;color:var(--blue);letter-spacing:.04em}
+.page-time{font-variant-numeric:tabular-nums}
+h2{margin:0 0 14px;font-size:clamp(22px,2vw,28px);line-height:1.65;color:var(--navy)}
+h2 rt{font-size:.45em;color:var(--ruby)}
+.ja{font-size:var(--fs);line-height:2.18}
+.ja p{margin:0 0 18px}
+.ja p:last-child{margin-bottom:0}
+ruby{ruby-position:over}
+rt{font-size:.48em;font-weight:500;color:var(--ruby);letter-spacing:.02em;line-height:1.2}
+.zh{margin-top:22px;padding:16px 20px;background:#f4f7fb;border-left:4px solid #9fc0df;border-radius:0 8px 8px 0;font-size:calc(var(--fs) - 2px);line-height:1.95;color:#35465c}
+.zh h2{margin:0 0 10px;font-size:calc(var(--fs) - 1px);line-height:1.5;color:#35608a}
+.zh p{margin:0 0 12px}
+.zh p:last-child{margin-bottom:0}
+body.mode-ja .zh{display:none}
+body.mode-cn .ja{display:none}
+footer{max-width:1500px;margin:0 auto;padding:0 30px 50px;font-size:13px;color:var(--muted)}
+footer .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+footer p{margin:0 0 8px}
+footer p:last-child{margin-bottom:0}
+footer strong{color:var(--navy)}
+footer .links a{display:inline-block;margin:2px 14px 2px 0}
+footer table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+footer th,footer td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+footer th{color:var(--navy);white-space:nowrap}
+@media(max-width:1000px){.top{flex-direction:column;align-items:flex-start;padding:20px}.top-side{text-align:left}.layout{grid-template-columns:minmax(0,1fr);padding:0 16px 30px;margin-top:14px}aside{position:static}nav ol{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{padding:10px 16px}.reading-note{padding:0 16px}footer{padding:0 16px 36px}}
+@media(max-width:520px){nav ol{grid-template-columns:1fr}section{padding:18px 16px}.top h1{font-size:23px}.top .h1-sub{display:block;margin:4px 0 0}}
+@media print{@page{size:A4 portrait;margin:14mm}body{background:#fff;font-size:12pt}.skip,.controls,.reading-note,aside{display:none}.top{display:block;background:#fff;color:#000;border-bottom:2px solid #1f4e79;border-radius:0;padding:0 0 8px}.top .kicker,.top .meta{color:#333;opacity:1}.top h1 rt,.top rt{color:#555}.top-side{display:none}.layout{display:block;max-width:none;margin:0;padding:0}section{break-before:page;border:0;border-radius:0;padding:0;margin:0}section:first-of-type{break-before:auto}.page-head{margin-bottom:6px}.ja{display:block!important;font-size:11.2pt;line-height:1.95}.zh{display:block!important;background:#fff;border-left:3px solid #9fc0df;font-size:9.8pt;line-height:1.7;margin-top:10px}h2{font-size:15pt}.zh h2{font-size:13pt}footer{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="mode-both size-m">
+<a class="skip" href="#p01">本文へ移動</a>
+<header class="top">
+  <div>
+    <p class="kicker">Phase2 ｜ 発注勧告・入荷予定・発注スケジュール</p>
+    <h1><ruby>単体<rt>たんたい</rt></ruby><ruby>結果<rt>けっか</rt></ruby>レビュー<span class="h1-sub">説明話術</span></h1>
+    <p class="meta">2026年12月2日 ｜ 12ページ ｜ 約15分（質疑応答は別枠） ｜ 本文4,536字 ｜ 版：初版</p>
+  </div>
+  <div class="top-side">
+    <strong>15:00</strong><span>読み上げ目安</span>
+    <strong>900秒</strong><span>12ページ合計</span>
+  </div>
+</header>
+<div class="controls" role="group" aria-label="表示設定">
+  <div class="control-group">
+    <span class="control-label">表示</span>
+    <button type="button" data-mode="both" aria-pressed="true">日本語＋中文</button>
+    <button type="button" data-mode="ja" aria-pressed="false">日本語のみ</button>
+    <button type="button" data-mode="cn" aria-pressed="false">中文のみ</button>
+  </div>
+  <div class="control-group">
+    <span class="control-label">文字サイズ</span>
+    <button type="button" data-size="s" aria-pressed="false">小</button>
+    <button type="button" data-size="m" aria-pressed="true">標準</button>
+    <button type="button" data-size="l" aria-pressed="false">大</button>
+  </div>
+</div>
+<div class="reading-note">
+  <div class="box">
+    <strong>読み方メモ（読み上げ対象外）</strong>
+    <p>Layer⓪＝レイヤーゼロ、Layer①＝レイヤーいち、Layer②＝レイヤーに、Layer③＝レイヤーさん、GCS＝ジーシーエス、dborder＝ディービーオーダー、SII＝エスアイアイ、LAST＝ラスト、LAST_SUB＝ラストサブ、UNMATCHED＝アンマッチド、PC・CK＝ピーシー・シーケー、LT＝エルティー。</p>
+    <p>数値メモ：全126件／判定済み56／OK55／NG1／保留5／無効2／未実施63。消化率44.4%、合格率98.2%、不具合票登録率1.8%。</p>
+    <p>振り仮名は読みません。見出しとこのメモも読み上げ対象外です。日本語の漢字には振り仮名を付けています。</p>
+  </div>
+</div>
+<div class="layout">
+  <aside>
+    <nav aria-label="12ページの目次"><ol>
+<!--NAV-->
+    </ol></nav>
+    <p class="nav-note">番号はPPTのページに対応します。各ページの目安時間は、短いページ切替を含む配分です。</p>
+  </aside>
+  <main>
+<!--SECTIONS-->
+  </main>
+</div>
+<footer>
+  <div class="box">
+    <p><strong>出典：</strong>単体テスト仕様書_生鮮発注勧告.xlsx（04_テストケース A5:U53／07_不具合管理 A4:L4／06_確認事項 A4:H5）、単体テスト仕様書_入荷予定(PC,CK込み) .xlsx（04_テストケース A5:U41）、単体テスト仕様書_発注スケジュール連携(Sinops) .xlsx（04_テストケース A5:U44）。12/1〜2の結果記録を含む添付版。</p>
+    <p><strong>設計比較：</strong>20261126-生鮮設計書訂正_設計回答（入荷予定 02_Layer①設計 G23・C51・C56／発注スケジュールS 02_PC・CK_SQL A4／05_項目マッピング(Layer①) K17）。</p>
+    <p><strong>更新ルール：</strong>テスト結果の更新版を受領するたびに、PPT・レビューボードHTML・本話術の数値、ページ、判定を同時に更新し、版と日付を上げます。数値の基準が変わった場合は、第3・4・10ページと数値メモを最優先で差し替えます。</p>
+    <p class="links"><strong>関連資料：</strong><a href="./Sinops生鮮単体_レビューボード_20261202_15分版.html">レビューボードHTML</a><a href="./Sinops生鮮単体_レビュー_20261202_15分版.pptx">PPT</a><a href="./Sinops生鮮単体_レビュー话术_20261202_15分版.md">話術（Markdown）</a></p>
+    <table>
+      <thead><tr><th>版</th><th>日付</th><th>主な更新</th></tr></thead>
+      <tbody>
+        <tr><td>初版</td><td>2026-12-02</td><td>126件・判定済み56件・消化率44.4%・合格率98.2%・不具合票登録率1.8%で作成。KK-01は票完了・修正と再テストは資料上未確認。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</footer>
+<script>
+(function(){
+  var body = document.body;
+  document.querySelectorAll('[data-mode]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var m = btn.getAttribute('data-mode');
+      body.classList.remove('mode-both','mode-ja','mode-cn');
+      body.classList.add('mode-' + m);
+      document.querySelectorAll('[data-mode]').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    });
+  });
+  document.querySelectorAll('[data-size]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var s = btn.getAttribute('data-size');
+      body.classList.remove('size-s','size-m','size-l');
+      body.classList.add('size-' + s);
+      document.querySelectorAll('[data-size]').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    });
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          links.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
+    secs.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

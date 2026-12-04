@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sinops生鮮発注｜進捗ボード 2026-12-03</title>
+<style>
+  :root {
+    --navy: #1f4e79;
+    --teal: #2e75b6;
+    --green: #548235;
+    --orange: #c65911;
+    --gray: #666;
+    --line: #d9e2ec;
+    --bg: #f7f9fc;
+    --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: #222;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
+  header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  header .meta { margin: 6px 0 0; font-size: 13px; opacity: .9; }
+  header .badge {
+    background: rgba(255,255,255,.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  header .badge strong { display: block; font-size: 28px; line-height: 1.1; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .l { font-size: 12px; color: var(--gray); }
+  .kpi .v { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .kpi .s { font-size: 12px; color: var(--gray); margin-top: 4px; }
+  .ok .v { color: var(--green); }
+  .warn .v { color: var(--orange); }
+  .info .v { color: var(--teal); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+    border-left: 4px solid var(--navy);
+    padding-left: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  th { background: #eef3f9; color: var(--navy); font-weight: 700; }
+  .c { text-align: center; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .t-done { background: #e2efda; color: var(--green); }
+  .t-rev { background: #fde9d9; color: var(--orange); }
+  .t-wip { background: #deebf7; color: var(--teal); }
+  .t-todo { background: #f2f2f2; color: #555; }
+  .t-out { background: #eee; color: #888; }
+  .grid2 { display: grid; grid-template-columns: 1.2fr .8fr; gap: 12px; }
+  ul.tight { margin: 0; padding-left: 18px; }
+  ul.tight li { margin: 4px 0; font-size: 13px; }
+  .foot { margin-top: 8px; font-size: 12px; color: var(--gray); }
+  @media (max-width: 900px) {
+    .kpis, .grid2 { grid-template-columns: 1fr 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+  @media print {
+    body { background: #fff; }
+    .wrap { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sinops（生鮮発注）進捗ボード</h1>
+      <p class="meta">Phase2 ｜ 出典：課題進捗管理表（生鮮）｜ 計画：2026/10/12〜12/18 ｜ 更新：12/03 08:03反映</p>
+    </div>
+    <div class="badge">
+      <span style="font-size:12px;opacity:.85">総合進捗</span>
+      <strong>約96%</strong>
+      <span style="font-size:12px">報告日 2026/12/03</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi ok"><div class="l">詳細設計</div><div class="v">100%</div><div class="s">S11のみ中止</div></div>
+    <div class="kpi ok"><div class="l">開発</div><div class="v">完了</div><div class="s">L①／L⓪／L③（対象外除く）</div></div>
+    <div class="kpi warn"><div class="l">単体</div><div class="v">レビュー待ち</div><div class="s">勧告・予定・日程は100%／統合80%</div></div>
+    <div class="kpi ok"><div class="l">開発 L③</div><div class="v">完了</div><div class="s">非生鮮分と汎用可（対象外除く）</div></div>
+  </div>
+
+  <section>
+    <h2>いま一言</h2>
+    <p style="margin:0;font-size:15px;">
+      <strong>全体として計画より前倒し。</strong>総合はおよそ96%（11/30時点は約88%）。
+      設計と開発は完了。単体は勧告・入荷予定・スケジュールのL①／L③がレビュー待ち（進捗100%）。
+      統合変換の単体だけ進行中80%。入荷実績は対象外のまま。
+    </p>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>工程サマリ</h2>
+      <table>
+        <thead>
+          <tr><th>工程</th><th class="c">状態</th><th class="c">進捗</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>調査／概要</td><td class="c"><span class="tag t-done">完了</span></td><td class="c">100%</td></tr>
+          <tr><td>詳細設計</td><td class="c"><span class="tag t-done">完了</span></td><td class="c">100%</td></tr>
+          <tr><td>開発</td><td class="c"><span class="tag t-done">完了</span></td><td class="c">100%</td></tr>
+          <tr><td>単体テスト</td><td class="c"><span class="tag t-rev">レビュー待ち</span></td><td class="c">約97%</td></tr>
+          <tr><td>横断</td><td class="c"><span class="tag t-wip">進行中</span></td><td class="c">約87%</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>今週の焦点</h2>
+      <ul class="tight">
+        <li><strong>P1</strong> 単体レビュー（L①／L③）を閉じて<strong>完了</strong>にする</li>
+        <li><strong>P2</strong> 統合変換（S26）の単体を<strong>100%</strong>へ</li>
+        <li><strong>P3</strong> 入荷実績（S11）は対象外のまま</li>
+      </ul>
+      <p class="foot">横断：B1・B3完了／PJ管理70%継続。11/30時点の総合は約88%。</p>
+    </section>
+  </div>
+
+  <section>
+    <h2>IF別（一目）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>IF</th><th>名称</th><th class="c">設計</th><th class="c">開発L①/⓪</th><th class="c">開発L③</th><th class="c">単体L①/⓪</th><th class="c">単体L③</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>S24</td><td>発注勧告(当日)</td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+        </tr>
+        <tr>
+          <td>S25</td><td>発注勧告(翌日以降)</td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+        </tr>
+        <tr>
+          <td>S12</td><td>入荷予定(PC,CK)</td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+        </tr>
+        <tr>
+          <td>S13</td><td>発注スケジュール</td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+          <td class="c"><span class="tag t-rev">レビュー待ち</span></td>
+        </tr>
+        <tr>
+          <td>S26</td><td>勧告→発注統合(dborder)</td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-done">完了</span></td>
+          <td class="c"><span class="tag t-out">—</span></td>
+          <td class="c"><span class="tag t-wip">80%</span></td>
+          <td class="c"><span class="tag t-out">—</span></td>
+        </tr>
+        <tr>
+          <td>S11</td><td>入荷実績</td>
+          <td class="c"><span class="tag t-out">中止</span></td>
+          <td class="c"><span class="tag t-out">対象外</span></td>
+          <td class="c"><span class="tag t-out">対象外</span></td>
+          <td class="c"><span class="tag t-out">対象外</span></td>
+          <td class="c"><span class="tag t-out">対象外</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

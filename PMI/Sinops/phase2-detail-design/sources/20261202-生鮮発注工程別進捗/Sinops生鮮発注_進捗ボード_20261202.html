@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sinops生鮮発注｜進捗報告 2026-12-02</title>
+<style>
+  :root { --navy:#1f4e79; --blue:#2e75b6; --green:#47732b; --orange:#ad4e0a; --line:#d9e2ec; --bg:#f7f9fc; --gray:#596575; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:#253247; font-family:"Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.5; }
+  .wrap { max-width:1280px; margin:auto; padding:20px 24px 24px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:20px; background:var(--navy); color:white; padding:18px 22px; border-radius:12px; }
+  h1 { margin:0; font-size:24px; }
+  .meta { margin:6px 0 0; font-size:12px; opacity:.9; }
+  .badge { flex-shrink:0; border:1px solid #ffffff40; border-radius:9px; padding:8px 14px; text-align:right; }
+  .badge strong { display:block; font-size:20px; }
+  .badge span { font-size:12px; }
+  .headline { margin:14px 0; padding:12px 16px; background:#eaf1f8; border-left:4px solid var(--blue); border-radius:4px; font-size:15px; }
+  .headline strong { color:var(--navy); }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:14px 0; }
+  .kpi, section { background:white; border:1px solid var(--line); border-radius:10px; }
+  .kpi { padding:12px 16px; }
+  .label { font-size:13px; color:var(--gray); }
+  .value { font-size:28px; font-weight:700; line-height:1.3; color:var(--green); }
+  .kpi.wip .value { color:var(--blue); }
+  .kpi.todo .value { color:var(--gray); }
+  .sub { margin-top:3px; font-size:12px; color:var(--gray); }
+  section { padding:14px 16px; margin-bottom:12px; }
+  h2 { margin:0 0 10px; font-size:16px; color:var(--navy); border-left:4px solid var(--navy); padding-left:9px; }
+  .table-wrap { overflow-x:auto; }
+  .scroll-hint { display:none; font-size:12px; color:var(--gray); margin:0 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:8px; border-bottom:1px solid var(--line); vertical-align:middle; text-align:left; }
+  th { background:#eef3f9; color:var(--navy); font-size:12px; white-space:nowrap; }
+  td:first-child { color:var(--gray); font-size:12px; }
+  .center { text-align:center; white-space:nowrap; }
+  .done { color:var(--green); font-weight:700; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
+  .review { background:#fde9d9; color:var(--orange); }
+  .progress { background:#deebf7; color:var(--blue); }
+  .unstarted { background:#edf0f3; color:var(--gray); }
+  .out { color:#78828f; }
+  .foot { margin:8px 0 0; font-size:12px; color:var(--gray); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid2 section { margin:0; }
+  ul { padding-left:20px; margin:0; font-size:14px; }
+  li + li { margin-top:6px; }
+  .note { margin-top:12px; padding:10px 14px; border:1px solid #e9cbaa; background:#fff8f0; border-radius:8px; font-size:12px; color:#694b2c; }
+  footer { margin-top:10px; font-size:11px; color:var(--gray); }
+  @media (max-width:900px) { .wrap { padding:14px; } header { align-items:flex-start; flex-direction:column; gap:12px; } .badge { text-align:left; } .kpis { grid-template-columns:repeat(2,1fr); } .grid2 { grid-template-columns:1fr; } table { min-width:880px; } .scroll-hint { display:block; } }
+  @media (max-width:480px) { h1 { font-size:20px; } .kpis { gap:8px; } .kpi { padding:10px; } .value { font-size:25px; } }
+  @media print { .scroll-hint { display:none; } @page { size:A4 landscape; margin:8mm; } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact; } .wrap { max-width:none; padding:0; } header { padding:10px 16px; } h1 { font-size:20px; } .headline,.kpis { margin:9px 0; } .kpi { padding:8px 12px; } .value { font-size:24px; } section { padding:10px 12px; margin-bottom:9px; break-inside:avoid; } th,td { padding:5px 7px; } table { font-size:12px; } .table-wrap { overflow:visible; } ul { font-size:12px; } .note { margin-top:9px; padding:7px 10px; } footer { margin-top:7px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Sinops（生鮮発注）進捗報告</h1>
+      <p class="meta">Phase2 ｜ 報告日：2026/12/02 ｜ 計画期間：2026/10/12〜12/18</p>
+    </div>
+    <div class="badge"><strong>計画上の遅延なし</strong><span>単体 Layer①・⓪・③ は前倒しで実施中</span></div>
+  </header>
+
+  <div class="headline"><strong>設計・開発は対象外を除き100%。単体 Layer①・⓪・③ は全対象処理で80%。</strong><br />開発の全体項目も「完了」に更新。Layer③単体も前倒しで実施中です。発注勧告2処理のLayer①単体はレビュー待ちです。</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">調査・マッピング・詳細設計</div><div class="value">100%</div><div class="sub">対象範囲は完了</div></div>
+    <div class="kpi"><div class="label">開発 Layer①・⓪・③</div><div class="value">100%</div><div class="sub">開発全体も「完了」に更新</div></div>
+    <div class="kpi wip"><div class="label">単体 Layer①・⓪</div><div class="value">80%</div><div class="sub">対象5処理／実施中・レビュー待ち</div></div>
+    <div class="kpi wip"><div class="label">単体 Layer③</div><div class="value">80%</div><div class="sub">対象4処理／前倒しで実施中</div></div>
+  </div>
+
+  <section aria-labelledby="if-title">
+    <h2 id="if-title">IF別・工程別の進捗</h2>
+    <p class="scroll-hint">表を左右にスクロールすると、Layer③を含むすべての列を確認できます。</p>
+    <div class="table-wrap" role="region" aria-label="IF別進捗表" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">IF</th><th scope="col">対象処理</th><th scope="col" class="center">詳細設計</th><th scope="col" class="center">開発 Layer①・⓪</th><th scope="col" class="center">開発 Layer③</th><th scope="col" class="center">単体 Layer①・⓪</th><th scope="col" class="center">単体 Layer③</th></tr></thead>
+        <tbody>
+          <tr><td>S24</td><td>発注勧告（当日分）</td><td class="center done">100%</td><td class="center done">100%</td><td class="center done">100%</td><td class="center"><span class="tag review">80%・レビュー待ち</span></td><td class="center"><span class="tag progress">80%・実施中</span></td></tr>
+          <tr><td>S25</td><td>発注勧告（翌日以降分）</td><td class="center done">100%</td><td class="center done">100%</td><td class="center done">100%</td><td class="center"><span class="tag review">80%・レビュー待ち</span></td><td class="center"><span class="tag progress">80%・実施中</span></td></tr>
+          <tr><td>S12</td><td>入荷予定（PC・CK込み）</td><td class="center done">100%</td><td class="center done">100%</td><td class="center done">100%</td><td class="center"><span class="tag progress">80%・実施中</span></td><td class="center"><span class="tag progress">80%・実施中</span></td></tr>
+          <tr><td>S13</td><td>発注スケジュール</td><td class="center done">100%</td><td class="center done">100%</td><td class="center done">100%</td><td class="center"><span class="tag progress">80%・実施中</span></td><td class="center"><span class="tag progress">80%・実施中</span></td></tr>
+          <tr><td>S26</td><td>勧告→発注統合変換（dborder）</td><td class="center done">100%</td><td class="center done">100%</td><td class="center out">対象外</td><td class="center"><span class="tag progress">80%・実施中</span></td><td class="center out">対象外</td></tr>
+          <tr><td>S11</td><td>入荷実績</td><td class="center out">中止</td><td class="center out">対象外</td><td class="center out">対象外</td><td class="center out">対象外</td><td class="center out">対象外</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">開発の全体項目・Layer①の親項目は「完了」に更新されています。残るレビュー待ちは発注勧告2処理のLayer①単体です。Layer③は非生鮮分と汎用可能なため、対象外を除き開発完了。Layer②は全IFで対象外です。</p>
+  </section>
+
+  <div class="grid2">
+    <section aria-labelledby="next-title">
+      <h2 id="next-title">残りの対応</h2>
+      <ul>
+        <li>発注勧告2処理のLayer①単体結果レビューを完了する。</li>
+        <li>Layer①・⓪・③の残りのテストを進める（各対象処理80%）。</li>
+        <li>実施結果と不具合一覧を確認し、未修正事項と残存リスクを整理する。</li>
+      </ul>
+    </section>
+    <section aria-labelledby="plan-title">
+      <h2 id="plan-title">今後の予定・横断対応</h2>
+      <ul>
+        <li>単体 Layer①・⓪：前倒しで継続。計画の完了日は<strong>12/15〜16</strong>。</li>
+        <li>単体 Layer③：前倒しで実施中（当初計画<strong>12/16〜18</strong>）。全体の計画完了日は<strong>12/18</strong>。</li>
+        <li>流用確認・対象外整理・非生鮮側への影響確認は完了。進捗・品質管理は継続中。</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="note"><strong>品質指標について：</strong>80%は管理表の作業進捗率であり、テストケースの消化率ではありません。消化率・合格率・不具合件数・修正完了状況は、実施結果と不具合一覧の確認後に報告します。</div>
+  <footer>出典：【Phase2】課題進捗管理表.xlsx ／ WBS＆課題進捗_Sinops(生鮮発注) ／ B7:R71の記載に基づく。総合進捗率は集計基準が確認できないため掲載していません。</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sinops生鮮｜単体テスト結果レビュー 2026-12-02</title>
+<style>
+  :root { --navy:#1f4e79; --blue:#2e75b6; --green:#47732b; --orange:#ad4e0a; --gray:#596575; --line:#d9e2ec; --bg:#f7f9fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:#253247; line-height:1.5; }
+  .wrap { max-width:1280px; margin:auto; padding:20px 24px 32px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:18px 22px; border-radius:12px; background:var(--navy); color:white; }
+  h1 { margin:0; font-size:24px; }
+  .meta { margin:6px 0 0; font-size:12px; opacity:.9; }
+  .badge { flex-shrink:0; padding:10px 14px; border-radius:8px; background:#ffffff18; text-align:right; }
+  .badge strong { display:block; font-size:26px; }
+  .badge span { font-size:12px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px 20px; margin:12px 0; font-size:13px; }
+  a { color:var(--navy); text-underline-offset:3px; }
+  a:focus-visible, .table-wrap:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  section { padding:16px; margin-bottom:12px; background:white; border:1px solid var(--line); border-radius:10px; scroll-margin-top:12px; }
+  h2 { margin:0 0 12px; font-size:18px; color:var(--navy); }
+  h3 { margin:0 0 8px; font-size:16px; color:var(--navy); }
+  p { margin:0; min-width:0; overflow-wrap:break-word; }
+  .headline { padding:12px 16px; border-radius:6px; background:#eaf1f8; font-size:16px; }
+  .headline strong { color:var(--navy); }
+  .kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:14px 0; }
+  .kpi { padding:12px 14px; border:1px solid var(--line); border-radius:8px; }
+  .label { font-size:12px; color:var(--gray); }
+  .value { font-size:28px; font-weight:700; color:var(--blue); }
+  .sub { font-size:12px; color:var(--gray); }
+  .pass .value { color:var(--green); }
+  .warn .value { color:var(--orange); }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#eef3f9; color:var(--navy); font-size:12px; }
+  .results { min-width:920px; }
+  .center { text-align:center; white-space:nowrap; }
+  .total { background:#f0f5fa; font-weight:700; }
+  .foot { margin-top:8px; font-size:12px; color:var(--gray); }
+  .scroll-hint { display:none; margin-bottom:8px; font-size:12px; color:var(--gray); }
+  .risk { margin-top:12px; padding:12px 14px; border:1px solid #e9cbaa; border-radius:8px; background:#fff8f0; font-size:13px; }
+  .risk strong { color:var(--orange); }
+  .points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  .points article { min-width:0; }
+  .state { display:inline-block; margin-bottom:8px; padding:2px 8px; border-radius:999px; background:#deebf7; color:var(--blue); font-size:12px; font-weight:700; }
+  .state.todo { background:#edf0f3; color:var(--gray); }
+  ul { margin:0; padding-left:19px; font-size:14px; }
+  li + li { margin-top:6px; }
+  .pending { margin-top:10px; color:var(--orange); font-size:13px; }
+  .differences { min-width:780px; }
+  .differences td:first-child { width:23%; }
+  .differences td:nth-child(2) { width:31%; }
+  .requests { margin:0; padding-left:24px; }
+  .requests li { padding-left:4px; }
+  .requests li + li { margin-top:14px; }
+  .requests strong { color:var(--navy); }
+  .sources { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:11px; color:var(--gray); }
+  .sources p + p { margin-top:5px; }
+  @media (max-width:900px) { .wrap { padding:14px; } header { flex-direction:column; align-items:flex-start; gap:12px; } .badge { text-align:left; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .points { grid-template-columns:minmax(0,1fr); gap:16px; } .points article + article { border-top:1px solid var(--line); padding-top:14px; } .scroll-hint { display:block; } }
+  @media (max-width:480px) { h1 { font-size:20px; } section { padding:12px; } .kpis { gap:8px; } .kpi { padding:10px; } .value { font-size:25px; } }
+  @media print { @page { size:A4 landscape; margin:8mm; } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact; } .wrap { max-width:none; padding:0; } nav,.scroll-hint { display:none; } header { padding:10px 16px; } h1 { font-size:20px; } section { padding:10px 12px; break-inside:avoid; } .kpis { margin:9px 0; } .kpi { padding:7px 10px; } .value { font-size:23px; } table,ul { font-size:12px; } th,td { padding:5px 7px; } .table-wrap { overflow:visible; } .results,.differences { min-width:0; } .points { grid-template-columns:repeat(3,minmax(0,1fr)); } .points article + article { border:0; padding:0; } .risk { padding:8px 10px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Sinops（生鮮発注）単体テスト結果レビュー</h1>
+      <p class="meta">Phase2 ｜ 発注勧告・入荷予定・発注スケジュール ｜ 報告日：2026/12/02</p>
+    </div>
+    <div class="badge"><span>添付3仕様書の対象ケース</span><strong>126件</strong><span>単体全体の完了判定は未了</span></div>
+  </header>
+  <nav aria-label="資料内の移動">
+    <a href="#conclusion">1．結論・実施結果</a><a href="#points">2．主なテストポイント</a><a href="#differences">3．設計とケースの差分</a><a href="#requests">4．ご確認いただきたい3点</a>
+  </nav>
+  <section id="conclusion">
+    <h2>1．結論・実施結果</h2>
+    <p class="headline"><strong>56件をOK／NG判定済み。消化率44.4%、合格率98.2%。</strong><br />未実施63件・保留5件・無効2件が残っています。「単体完了」「不具合はすべて修正済み」とはまだ報告できません。</p>
+    <div class="kpis">
+      <div class="kpi"><div class="label">消化率</div><div class="value">44.4%</div><div class="sub">（OK55＋NG1）÷126件</div></div>
+      <div class="kpi pass"><div class="label">合格率</div><div class="value">98.2%</div><div class="sub">OK55÷判定済み56件</div></div>
+      <div class="kpi warn"><div class="label">NG率／不具合票登録率</div><div class="value">1.8%</div><div class="sub">各1÷56件／確定実装不具合率ではない</div></div>
+      <div class="kpi warn"><div class="label">登録不具合</div><div class="value">1件</div><div class="sub">KK-01：票は完了、ケースはNG</div></div>
+    </div>
+    <p class="scroll-hint">表を左右にスクロールすると、消化率・合格率まで確認できます。</p>
+    <div class="table-wrap" role="region" aria-label="IF別単体テスト実施結果" tabindex="0">
+      <table class="results">
+        <thead><tr><th scope="col">対象</th><th scope="col" class="center">ケース数</th><th scope="col" class="center">OK</th><th scope="col" class="center">NG</th><th scope="col" class="center">保留</th><th scope="col" class="center">無効</th><th scope="col" class="center">未実施</th><th scope="col" class="center">消化率</th><th scope="col" class="center">合格率</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">発注勧告</th><td class="center">49</td><td class="center">24</td><td class="center">1</td><td class="center">1</td><td class="center">0</td><td class="center">23</td><td class="center">51.0%</td><td class="center">96.0%</td></tr>
+          <tr><th scope="row">入荷予定（PC・CK込み）</th><td class="center">37</td><td class="center">31</td><td class="center">0</td><td class="center">4</td><td class="center">2</td><td class="center">0</td><td class="center">83.8%</td><td class="center">100%</td></tr>
+          <tr><th scope="row">発注スケジュール</th><td class="center">40</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">40</td><td class="center">0%</td><td class="center">―</td></tr>
+          <tr class="total"><th scope="row">合計</th><td class="center">126</td><td class="center">55</td><td class="center">1</td><td class="center">5</td><td class="center">2</td><td class="center">63</td><td class="center">44.4%</td><td class="center">98.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">発注勧告の内訳：Layer⓪ 28件（OK24・NG1・保留1・未実施2）、GCS→dborder 21件（全件未実施）。元サマリのLayer⓪集計漏れを補って再集計しています。</p>
+    <p class="foot">消化率＝（OK＋NG）÷ケース数。保留・無効は消化に含めず、無効2件も除外承認を確認できないため母数に残しています。合格率＝OK÷（OK＋NG）。NG率と不具合票登録率は、たまたま各1件のため同率です。</p>
+    <div class="risk"><strong>不具合KK-01（重要度：低）：修正・再テストの完了は確認できません。</strong><br />UT-L0-022Nでは、重複キーの期待数量20に対して実出力10。「LASTとLAST_SUBの同一キーは業務上発生しない」として票は完了ですが、修正内容・修正日・再テスト結果は未記載で、ケースはNGのままです。対象外判断と期待結果の整合を確認します。</div>
+    <p class="foot">集計範囲は添付3仕様書の結果欄のみです。OKは記録上の判定であり、実行ログ・出力ファイル自体は未検証。WBSの作業進捗80%とは別指標で、Layer③の結果は本資料に含みません。入荷実績・Layer②は対象外です。</p>
+  </section>
+  <section id="points">
+    <h2>2．主なテストポイントと未検証範囲</h2>
+    <div class="points">
+      <article>
+        <h3>発注勧告</h3><span class="state">Layer⓪：25／28件判定済み</span>
+        <ul><li>END待機・リトライ・上限超過時の中断。</li><li>店舗・JAN・仕入先のマスタ変換、数量・日付・Ordertype設定。</li><li>異常入力検知、レイアウト、同日再実行にOK記録。</li></ul>
+        <p class="pending">残り：GCS配置2件未実施、大量データの安定性1件保留。GCS→dborderの取込・INSERT／UPDATE・担当CD・衝突優先・再実行は21件すべて未実施。</p>
+      </article>
+      <article>
+        <h3>入荷予定</h3><span class="state">31／37件OK・NGなし</span>
+        <ul><li>マスタ変換、伝票No10桁・上限循環、便固定1。</li><li>SII発注日取得、不一致行のUNMATCHED除外にOK記録。ただし検索キーに差分あり。</li><li>PC・CK／単品発注明細の統合、数量合算、ZIP・END、再実行。</li></ul>
+        <p class="pending">保留4件：抽出・日付境界・数量集計のDBGET関連3件と、GCSアップロード失敗制御1件。連携テストで検証予定との記載。無効2件は不正入力ケースで「発生しない」との説明。</p>
+      </article>
+      <article>
+        <h3>発注スケジュール</h3><span class="state todo">40件すべて未実施</span>
+        <ul><li>通常側の階層展開・優先順位・休日・22日展開。</li><li>PC・CKの36日窓（当日−7日〜＋28日）、02:30境界のLT算出。</li><li>店999の西友店舗展開・個店優先、競合時PC・CK優先。</li><li>ZIP→END配置順、抽出失敗時の全体中断、大容量・再実行。</li></ul>
+        <p class="pending">ケースは準備済みですが、結果は未実施で、実施者・実施日は未記入です。WBS進捗との対応、最新の実施結果・証跡を確認します。</p>
+      </article>
+    </div>
+  </section>
+  <section id="differences">
+    <h2>3．設計とケースの差分・記載の整合</h2>
+    <p class="scroll-hint">差分表は左右にスクロールできます。</p>
+    <div class="table-wrap" role="region" aria-label="設計とケースの差分" tabindex="0">
+      <table class="differences">
+        <thead><tr><th scope="col">対象・ケース</th><th scope="col">現行基準／比較先</th><th scope="col">最新ケースの状態・必要な対応</th></tr></thead>
+        <tbody>
+          <tr><td>入荷予定<br />UT-L1-010／011</td><td>SII検索は店・DIV・納品日の<strong>3キー</strong>。仕入先は使用しない。</td><td>前提・期待結果は仕入先を含む<strong>4キー</strong>のままで、結果はOK。3キーに合わせたケース・証跡の再確認が必要。</td></tr>
+          <tr><td>発注スケジュール<br />UT-L1-022</td><td>回答反映版のSQLと項目マッピングは店舗コード<strong>4桁</strong>。</td><td>999展開後の期待結果は<strong>6桁</strong>（001501等）。実施前に、SQL出力と最終連携出力の段階別桁数を揃える。</td></tr>
+          <tr><td>発注勧告<br />UT-L0-022N／UT-DB-021</td><td>DB取込側ケースは当日のキー衝突時<strong>LAST優先</strong>。通常は衝突しない前提。</td><td>Layer⓪ケースは<strong>LAST_SUBの後行優先</strong>を期待しNG。処理段階別の期待値と、KK-01の対象外判断を整理する。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot"><strong>更新済み：</strong>担当CDのケース期待値は99990038。伝票Noは10桁・0100000001〜0999999999。UT-L1-011の手順・期待結果は「デフォルト日付で埋めず、除外してUNMATCHEDに残す」に更新済みです。</p>
+    <p class="foot"><strong>残る旧記載：</strong>担当CD・コード桁数の確認事項は「確認中」。入荷予定UT-L1-011の表題・確認方法と、設計書02_Layer①設計 C56には旧Fallback記載が残っています。確定基準（G23・C51）と揃える必要があります。</p>
+  </section>
+  <section id="requests">
+    <h2>4．ご確認いただきたい3点</h2>
+    <ol class="requests">
+      <li><strong>設計とケースの基準を揃える</strong><p>SII検索3キー、店舗コードの段階別桁数、衝突優先を確認し、旧記載・確認事項を更新する。SIIの既存OK結果は、確定基準に沿った証跡を再確認する。</p></li>
+      <li><strong>NG1件と無効2件の扱いを承認する</strong><p>KK-01を業務対象外として閉じてよいか、無効2件を母数から除外してよいか、根拠と承認を確認する。修正が必要な場合は、修正・再テスト結果を残す。</p></li>
+      <li><strong>残テストの担当・期限・完了条件を決める</strong><p>未実施63件と保留5件を確認する。DBGET／GCS関連4件を連携テストへ移す条件、大量データ1件の実施計画、必要なログ・出力証跡を合意する。実施済みの場合は最新結果を反映する。</p></li>
+    </ol>
+  </section>
+  <footer class="sources">
+    <p>結果出典：単体テスト仕様書_生鮮発注勧告.xlsx（04_テストケース A5:U53／07_不具合管理 A4:L4／06_確認事項 A4:H5）、単体テスト仕様書_入荷予定(PC,CK込み) .xlsx（04_テストケース A5:U41）、単体テスト仕様書_発注スケジュール連携(Sinops) .xlsx（04_テストケース A5:U44）。12/1〜2の結果記録を含む添付版を使用。</p>
+    <p>設計比較：20261126-生鮮設計書訂正_設計回答の入荷予定（02_Layer①設計 G23・C51・C56）と発注スケジュールS（02_PC・CK_SQL A4、05_項目マッピング(Layer①) K17）。過去の125件・実施前の数値は使用していません。</p>
+  </footer>
+</main>
+</body>
+</html>

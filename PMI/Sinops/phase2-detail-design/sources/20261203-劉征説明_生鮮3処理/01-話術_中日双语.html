@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>话术｜对照展示页（会议口语・中日注音）</title>
+<style>
+  :root {
+    --ink: #1a2332; --muted: #5a6577; --line: #d8dee8; --cn: #0b3d5c;
+    --accent: #c45c26; --bg: #f7f5f1; --card: #fff; --time: #1f6b4a; --hi: #fff4e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "PingFang SC", "Noto Sans SC", "Yu Gothic", sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.55;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: #0b3d5c; color: #fff; padding: 14px 28px;
+    display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline;
+  }
+  header h1 { margin: 0; font-size: 1.05rem; }
+  header .meta { font-size: .85rem; opacity: .85; }
+  nav {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 10px 28px; background: #fff; border-bottom: 1px solid var(--line);
+  }
+  nav a {
+    text-decoration: none; color: var(--cn); font-size: .8rem;
+    padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 18px 24px 72px; }
+  .note {
+    font-size: .85rem; color: var(--muted);
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 16px;
+  }
+  .slide-block {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; margin-bottom: 14px; overflow: hidden;
+  }
+  .slide-block > .hd {
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; background: #eef3f7; border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  .slide-block > .hd h2 { margin: 0; font-size: .95rem; }
+  .pg {
+    font-size: .72rem; font-weight: 700; color: #fff; background: var(--accent);
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .pg.main { background: var(--time); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+  .col { padding: 12px 14px; }
+  .col.cn { border-right: 1px solid var(--line); }
+  @media (max-width: 800px) { .col.cn { border-right: 0; border-bottom: 1px solid var(--line); } }
+  .lang { font-size: .68rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .col.cn .lang { color: var(--cn); }
+  .col.jp .lang { color: #6b5b3e; }
+  .col p, .col li { font-size: .88rem; margin: 0 0 8px; }
+  .col.jp p, .col.jp li, .col.jp .say { line-height: 1.95; }
+  .col ul { margin: 0 0 8px; padding-left: 1.1em; }
+  .say {
+    background: var(--hi); border-left: 3px solid var(--accent);
+    padding: 8px 11px; margin: 0 0 8px; font-size: .88rem;
+  }
+  .hint {
+    font-size: .78rem; color: var(--muted);
+    margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--line);
+  }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 24px 36px; font-size: .8rem; color: var(--muted); }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: .84em; background: #eef1f5; padding: 1px 4px; border-radius: 3px; }
+  ruby { ruby-align: center; }
+  rt { font-size: .55em; font-weight: 500; color: #8a6d3b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>话术稿｜会议口语（对照展示）</h1>
+  <div class="meta">P1–P6｜约15–20分｜语气偏会议闲聊，不硬念设计书</div>
+</header>
+<nav>
+  <a href="02-展示_slides.html">→ 展示</a>
+  <a href="#p1">P1 开场</a><a href="#p2">P2</a><a href="#p3">P3 勧告</a>
+  <a href="#p4">P4 入荷</a><a href="#p5">P5 日程</a><a href="#p6">P6</a>
+</nav>
+<main>
+
+<div class="note">
+  橙色框＝可直接说出口的句子；下面条目＝顺着展示页补充的话。日语不必全程敬语，用说明会上常说的口气即可。刘征先生对生鲜很熟，少讲背景、多对齐「我们现在怎么落笔／怎么合流」。
+</div>
+
+<section class="slide-block" id="p1">
+  <div class="hd"><h2>开场・表紙</h2><span class="pg">P1｜约2分</span></div>
+  <div class="pair">
+    <div class="col cn">
+      <div class="lang">中文</div>
+      <div class="hint">先寒暄，再交代资料性质，再讲今天范围</div>
+      <div class="say">刘征先生，您好。今天大概十五到二十分钟，想跟您对一下生鲜这边几条处理的认识。</div>
+      <div class="say">内容上虽然是设计书阶段要对齐的东西，但今天用的页不是把设计书原文贴上来。考虑到您对生鲜这块特别熟，我按「跟您对齐时好讲」重新梳了一版——图还是原来的 Data Flow，旁边只留这次要说清楚的点。</div>
+      <div class="say">主线还是発注勧告的生鲜怎么走、着地写哪儿；入荷予定和発注スケジュール，就挑 PC・CK 跟基干不一样的地方说，别的一带而过就行。</div>
+      <p>若对方点头，可接：那我们按页往下看。</p>
+    </div>
+    <div class="col jp">
+      <div class="lang">日本語（注音）</div>
+      <div class="hint">挨拶 → 資料の位置づけ → 今日の範囲</div>
+      <div class="say"><ruby>劉征<rt>りゅうせい</rt></ruby>さん、こんにちは。<ruby>今日<rt>きょう</rt></ruby>は15〜20<ruby>分<rt>ふん</rt></ruby>くらいで、<ruby>生鮮<rt>せいせん</rt></ruby>まわりの<ruby>処理<rt>しょり</rt></ruby>の<ruby>認識<rt>にんしき</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせさせてください。</div>
+      <div class="say"><ruby>中身<rt>なかみ</rt></ruby>は<ruby>設計書段階<rt>せっけいしょだんかい</rt></ruby>で<ruby>揃<rt>そろ</rt></ruby>えておきたい話なんですが、<ruby>今日<rt>きょう</rt></ruby>のスライドは<ruby>設計書<rt>せっけいしょ</rt></ruby>のコピペではなくて——<ruby>劉征<rt>りゅうせい</rt></ruby>さんが<ruby>生鮮<rt>せいせん</rt></ruby>にかなり<ruby>詳<rt>くわ</rt></ruby>しいので、<ruby>話<rt>はな</rt></ruby>しやすいようにこちらで<ruby>組<rt>く</rt></ruby>み<ruby>直<rt>なお</rt></ruby>したものです。Data Flow はこれまでどおりで、<ruby>横<rt>よこ</rt></ruby>に「<ruby>今回<rt>こんかい</rt></ruby><ruby>合<rt>あ</rt></ruby>わせたい点」だけ置いてあります。</div>
+      <div class="say">メインは<ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>の<ruby>生鮮<rt>せいせん</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れと<ruby>着地先<rt>ちゃくちさき</rt></ruby>。<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>と<ruby>発注<rt>はっちゅう</rt></ruby>スケジュールは、PC・CKが<ruby>基幹側<rt>きかんがわ</rt></ruby>とどう<ruby>違<rt>ちが</rt></ruby>うかだけにします。</div>
+      <p>では、ページに沿っていきます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide-block" id="p2">
+  <div class="hd"><h2>本日の流れ</h2><span class="pg">P2｜约1分</span></div>
+  <div class="pair">
+    <div class="col cn">
+      <div class="lang">中文</div>
+      <div class="say">结构很简单：三个 IF 各一页，勧告花时间多一点；最后用「確定の3点」收束。中间您有想插的随时停我就行。</div>
+    </div>
+    <div class="col jp">
+      <div class="lang">日本語（注音）</div>
+      <div class="say"><ruby>構成<rt>こうせい</rt></ruby>はシンプルで、IFごとに1ページ、<ruby>勧告<rt>かんこく</rt></ruby>に<ruby>少<rt>すこ</rt></ruby>し<ruby>長<rt>なが</rt></ruby>めに<ruby>時間<rt>じかん</rt></ruby>をとります。<ruby>最後<rt>さいご</rt></ruby>に「<ruby>確定<rt>かくてい</rt></ruby>の3<ruby>点<rt>てん</rt></ruby>」でまとめます。<ruby>途中<rt>とちゅう</rt></ruby>で気になるところがあれば、どんどん<ruby>止<rt>と</rt></ruby>めてください。</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide-block" id="p3">
+  <div class="hd"><h2>発注勧告（生鮮）</h2><span class="pg main">P3｜约8–10分</span></div>
+  <div class="pair">
+    <div class="col cn">
+      <div class="lang">中文</div>
+      <div class="hint">顺着右侧：橘框 → 图 → 着地 → 文件 → 规则；可停顿让对方接话</div>
+      <div class="say">先看这页右边橘框那一句——整体就是：Sinops 出勧告，西友侧进連携GCS，我们这边做成 LAST／LAST_SUB，进自动発注GCS。生鲜这边最后写进 dborder，EOB 不进。24 和 25 我们是当同一个ジョブ在看的。</div>
+      <div class="say">左边图您肯定熟，我就顺着走一遍：下面粉的 SEIYU 出 kankoku／subkankoku，经 DataSpider 上連携GCS；我们这边判採用、落成 LAST 和 LAST_SUB；再进自动発注GCS 之后，共通処理里生鲜／非生鲜分开——生鲜去 dborder，非生鲜那边才是 EOB。</div>
+      <div class="say">所以跟您对齐时最想钉死的是：同一条管道后，生鲜和非生鲜的差别在「着地」。生鲜＝dborder（比如 shT_OrderQty_test 那条线），不写 EOB。</div>
+      <div class="say">文件名这边：当日进 LAST，翌日以降进 LAST_SUB。翌日以降我们按「発注日大于当天」来定义。当日的 sub 如果没有，LAST_SUB 就空文件加 END，不当异常去吵通知。</div>
+      <div class="say">運用上还有几条设计里已经定下来的：当天文件晚到，在 IFCREATE（Layer①）里等到运用定的时刻——6点只是举例；昨天的 sub 本机攒着，最多往回看三天；発注日＝当天的行，不能同时出现在 LAST 和 LAST_SUB 里；0件也当正常。</div>
+      <p>可加一句：这些您看着有没有跟现地理解打架的地方？有的话这页就掰开说。</p>
+    </div>
+    <div class="col jp">
+      <div class="lang">日本語（注音）</div>
+      <div class="hint">右のリード → 図 → 着地 → ファイル → ルール</div>
+      <div class="say">まず<ruby>右<rt>みぎ</rt></ruby>のオレンジの<ruby>一文<rt>いちぶん</rt></ruby>から。ざっくり言うと、Sinops が<ruby>勧告<rt>かんこく</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して、<ruby>西友側<rt>せいゆうがわ</rt></ruby>の<ruby>連携<rt>れんけい</rt></ruby>GCSに<ruby>載<rt>の</rt></ruby>り、こちらで LAST／LAST_SUB を<ruby>作<rt>つく</rt></ruby>って<ruby>自動発注<rt>じどうはっちゅう</rt></ruby>GCSへ。<ruby>生鮮<rt>せいせん</rt></ruby>は<ruby>最終的<rt>さいしゅうてき</rt></ruby>に dborder に<ruby>書<rt>か</rt></ruby>いて、EOB には<ruby>入<rt>い</rt></ruby>れない、という整理です。24と25は<ruby>同<rt>おな</rt></ruby>じジョブとして<ruby>見<rt>み</rt></ruby>ています。</div>
+      <div class="say"><ruby>左<rt>ひだり</rt></ruby>の図はもうご<ruby>存知<rt>ぞんじ</rt></ruby>だと思いますが、なぞると：SEIYU から kankoku／subkankoku → DataSpider → <ruby>連携<rt>れんけい</rt></ruby>GCS → こちらで<ruby>採用<rt>さいよう</rt></ruby>して LAST／SUB → <ruby>自動発注<rt>じどうはっちゅう</rt></ruby>GCSのあと、<ruby>共通処理<rt>きょうつうしょり</rt></ruby>で<ruby>生鮮<rt>せいせん</rt></ruby>／<ruby>非生鮮<rt>ひせいせん</rt></ruby>に<ruby>分<rt>わ</rt></ruby>ける。<ruby>生鮮<rt>せいせん</rt></ruby>が dborder、<ruby>非生鮮<rt>ひせいせん</rt></ruby>が EOB、という<ruby>分<rt>わ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>です。</div>
+      <div class="say">なので、いまいちばん<ruby>合<rt>あ</rt></ruby>わせたいのは「<ruby>着地<rt>ちゃくち</rt></ruby>」です。<ruby>生鮮<rt>せいせん</rt></ruby>＝dborder（shT_OrderQty_test など）、EOB には<ruby>書<rt>か</rt></ruby>かない。</div>
+      <div class="say"><ruby>当日<rt>とうじつ</rt></ruby>は LAST、<ruby>翌日以降<rt>よくじついこう</rt></ruby>は LAST_SUB。<ruby>翌日以降<rt>よくじついこう</rt></ruby>は「<ruby>発注日<rt>はっちゅうび</rt></ruby>が<ruby>当日<rt>とうじつ</rt></ruby>より<ruby>後<rt>あと</rt></ruby>」と定義しています。<ruby>当日<rt>とうじつ</rt></ruby>の sub がなければ LAST_SUB は<ruby>空<rt>から</rt></ruby>＋ENDで、<ruby>異常通知<rt>いじょうつうち</rt></ruby>はしない、という立て付けです。</div>
+      <div class="say"><ruby>運用<rt>うんよう</rt></ruby>まわりも<ruby>設計<rt>せっけい</rt></ruby>でだいたい決まっていて：ファイルが<ruby>遅<rt>おく</rt></ruby>れたときは IFCREATE（Layer①）の<ruby>中<rt>なか</rt></ruby>で、<ruby>運用<rt>うんよう</rt></ruby>が決めた<ruby>時刻<rt>じこく</rt></ruby>まで待つ（6時はあくまで例）。<ruby>昨日分<rt>きのうぶん</rt></ruby>はローカルに溜めて、lookback は最大3日。<ruby>発注日<rt>はっちゅうび</rt></ruby>＝<ruby>当日<rt>とうじつ</rt></ruby>の行が LAST と LAST_SUB に同時に出ないこと。0件も正常扱い、です。</div>
+      <p>ここまでで、<ruby>現場<rt>げんば</rt></ruby>のイメージとズレているところがあれば、このページで潰しましょう。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide-block" id="p4">
+  <div class="hd"><h2>入荷予定（PC・CK）</h2><span class="pg">P4｜约3–4分</span></div>
+  <div class="pair">
+    <div class="col cn">
+      <div class="lang">中文</div>
+      <div class="hint">强调「您熟的那条 PC/CK 线」怎么并进同一出口</div>
+      <div class="say">入荷予定这页，基干那条线您也清楚，我就不展开了。想对齐的是中间这块 PC・CK。</div>
+      <div class="say">PC・CK 是从 centralkitchen 的生产计划（tr_produceplan）DBGET 过来，仕入先用 mt_centerstatus 挂上，納品予定日从 T−1 起捞。然后跟基干侧进同一个 IF 処理，最后还是同一份 NYUKA_YOTEI 的 zip 加 END。伝票号这边也按 12 桁左补零连番，跟整体桁数对齐。</div>
+      <div class="say">一句话说：不是另做一套入荷文件，就是多一条取数源，再合流。</div>
+    </div>
+    <div class="col jp">
+      <div class="lang">日本語（注音）</div>
+      <div class="hint">基幹は軽く触れるだけ → PC/CK</div>
+      <div class="say"><ruby>入荷予定<rt>にゅうかよてい</rt></ruby>は、<ruby>基幹側<rt>きかんがわ</rt></ruby>のルートはご<ruby>存知<rt>ぞんじ</rt></ruby>だと思うので<ruby>詳<rt>くわ</rt></ruby>しくはやりません。<ruby>合<rt>あ</rt></ruby>わせたいのは真ん中の PC・CK です。</div>
+      <div class="say">PC・CK は centralkitchen の<ruby>生産計画<rt>せいさんけいかく</rt></ruby>（tr_produceplan）を DBGET して、<ruby>仕入先<rt>しいれさき</rt></ruby>は mt_centerstatus で紐づけ、<ruby>納品予定日<rt>のうひんよていび</rt></ruby>は T−1 から取る。<ruby>基幹側<rt>きかんがわ</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ IF<ruby>処理<rt>しょり</rt></ruby>に合流して、出口はいつもどおり NYUKA_YOTEI の zip＋END。<ruby>伝票番号<rt>でんぴょうばんごう</rt></ruby>も12桁の左ゼロ連番で、桁を揃えています。</div>
+      <div class="say">要するに、<ruby>別ファイル<rt>べつふぁいる</rt></ruby>を<ruby>新設<rt>しんせつ</rt></ruby>する話ではなくて、<ruby>取<rt>と</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>が<ruby>一本増<rt>いっぽんふ</rt></ruby>えて合流する、というイメージです。</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide-block" id="p5">
+  <div class="hd"><h2>発注スケジュール（PC・CK）</h2><span class="pg">P5｜约2–3分</span></div>
+  <div class="pair">
+    <div class="col cn">
+      <div class="lang">中文</div>
+      <div class="say">発注スケジュール也一样，只讲 PC・CK。生鲜発注DB上的スケジュール拉进来，做商品阶层変換，再跟 TRIAL 侧的発注グループ那些在 IF 里合流。</div>
+      <div class="say">出口还是那份 ORDER_SCHEDULE／sii.txt，DSS 是 013。所以也不是「PC/CK 专用另出一份」，只是源多一个。</div>
+    </div>
+    <div class="col jp">
+      <div class="lang">日本語（注音）</div>
+      <div class="say"><ruby>発注<rt>はっちゅう</rt></ruby>スケジュールも PC・CK だけ。<ruby>生鮮発注<rt>せいせんはっちゅう</rt></ruby>DB のスケジュールを<ruby>取<rt>と</rt></ruby>って、<ruby>商品階層変換<rt>しょうひんかいそうへんかん</rt></ruby>して、TRIAL<ruby>側<rt>がわ</rt></ruby>の<ruby>発注<rt>はっちゅう</rt></ruby>グループなどと IF で合流します。</div>
+      <div class="say"><ruby>出口<rt>でぐち</rt></ruby>はこれまでどおり ORDER_SCHEDULE／sii.txt で、DSS は 013。「PC/CK 専用の別出口」ではなくて、<ruby>取得元<rt>しゅとくもと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えるだけ、という<ruby>整理<rt>せいり</rt></ruby>です。</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide-block" id="p6">
+  <div class="hd"><h2>確定の3点</h2><span class="pg">P6｜约2分</span></div>
+  <div class="pair">
+    <div class="col cn">
+      <div class="lang">中文</div>
+      <div class="say">今天想钉住的就三点：勧告生鲜着地是 dborder；入荷的 PC/CK 是生产计划并进来；日程的 PC/CK 是生鲜発注DB并进来。底下残論点——未送信混入谁管、曜日ID／便区分那些——有空再点一下就行，今天不必展开。</div>
+      <div class="say">这三点如果跟您的理解一致，我们就按这个往下推设计／实现侧；有出入的地方您直接说，我回去改表述。</div>
+    </div>
+    <div class="col jp">
+      <div class="lang">日本語（注音）</div>
+      <div class="say"><ruby>今日<rt>きょう</rt></ruby><ruby>押<rt>お</rt></ruby>さえたいのはこの3つです。<ruby>勧告<rt>かんこく</rt></ruby>の<ruby>生鮮着地<rt>せいせんちゃくち</rt></ruby>は dborder。<ruby>入荷<rt>にゅうか</rt></ruby>の PC/CK は<ruby>生産計画<rt>せいさんけいかく</rt></ruby>から合流。<ruby>日程<rt>にってい</rt></ruby>の PC/CK は<ruby>生鮮発注<rt>せいせんはっちゅう</rt></ruby>DB から合流。<ruby>残論点<rt>ざんろんてん</rt></ruby>（<ruby>未送信混入<rt>みそうしんこんにゅう</rt></ruby>や<ruby>曜日<rt>ようび</rt></ruby>ID・<ruby>便区分<rt>びんくぶん</rt></ruby>など）は、時間があれば触れる程度で大丈夫です。</div>
+      <div class="say">この3つでズレなければ、このまま設計・実装側に流します。<ruby>違<rt>ちが</rt></ruby>うところがあればそのまま言ってもらえれば、<ruby>表現<rt>ひょうげん</rt></ruby>を直します。</div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  展示：<a href="02-展示_slides.html">02-展示_slides.html</a>｜话术约15–20分｜会议口语，不全敬语
+</footer>
+</body>
+</html>

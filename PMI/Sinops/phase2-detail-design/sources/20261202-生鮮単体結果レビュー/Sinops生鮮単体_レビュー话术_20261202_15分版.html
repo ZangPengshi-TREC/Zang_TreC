@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sinops生鮮｜単体テスト結果レビュー 説明話術（中日対訳・振り仮名付き）</title>
+<style>
+:root{--navy:#1f4e79;--blue:#2e75b6;--orange:#ad4e0a;--bg:#f7f9fc;--text:#253247;--muted:#526176;--line:#d9e2ec;--pale:#eaf1f8;--ruby:#5b6b80;--fs:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Yu Gothic","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:16px;line-height:1.7}
+body.size-s{--fs:18px}
+body.size-l{--fs:23px}
+a{color:var(--navy);text-underline-offset:3px}
+a:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;top:-100px;left:16px;background:#fff;padding:10px;z-index:5}
+.skip:focus{top:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;background:var(--navy);color:#fff;padding:22px 30px;border-radius:0 0 14px 14px}
+.top .kicker{margin:0;font-size:14px;opacity:.85}
+.top h1{margin:4px 0 6px;font-size:clamp(24px,2.4vw,34px);line-height:1.55;font-weight:700}
+.top h1 rt{color:#b9cde2}
+.top .h1-sub{font-size:.6em;font-weight:500;margin-left:10px;opacity:.9}
+.top .meta{margin:0;font-size:14px;opacity:.9}
+.top rt{color:#b9cde2}
+.top-side{flex-shrink:0;display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;text-align:right}
+.top-side strong{font-size:26px;line-height:1.2}
+.top-side span{font-size:13px;opacity:.85}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:11px 30px;background:#fff;border-bottom:1px solid var(--line)}
+.control-group{display:flex;align-items:center;gap:6px}
+.control-label{font-size:13px;color:var(--muted)}
+.controls button{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.reading-note{max-width:1500px;margin:16px auto 0;padding:0 30px;font-size:14px;color:var(--muted)}
+.reading-note .box{background:#eef4fa;border:1px solid #cfe0f0;border-radius:9px;padding:12px 16px}
+.reading-note strong{color:var(--navy)}
+.reading-note p{margin:5px 0 0}
+.layout{max-width:1500px;margin:18px auto 0;padding:0 30px 36px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+aside{position:sticky;top:16px;min-width:0}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+nav a{display:flex;gap:9px;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:14px;line-height:1.45}
+nav a:hover{background:var(--pale)}
+nav a.active{background:var(--navy);border-color:var(--navy);color:#fff}
+nav .no{flex:0 0 22px;font-weight:700;color:var(--blue)}
+nav a.active .no{color:#c9d9ea}
+.nav-note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+main{min-width:0}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:20px;scroll-margin-top:16px}
+.page-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.page-no{font-weight:700;color:var(--blue);letter-spacing:.04em}
+.page-time{font-variant-numeric:tabular-nums}
+h2{margin:0 0 14px;font-size:clamp(22px,2vw,28px);line-height:1.65;color:var(--navy)}
+h2 rt{font-size:.45em;color:var(--ruby)}
+.ja{font-size:var(--fs);line-height:2.18}
+.ja p{margin:0 0 18px}
+.ja p:last-child{margin-bottom:0}
+ruby{ruby-position:over}
+rt{font-size:.48em;font-weight:500;color:var(--ruby);letter-spacing:.02em;line-height:1.2}
+.zh{margin-top:22px;padding:16px 20px;background:#f4f7fb;border-left:4px solid #9fc0df;border-radius:0 8px 8px 0;font-size:calc(var(--fs) - 2px);line-height:1.95;color:#35465c}
+.zh h2{margin:0 0 10px;font-size:calc(var(--fs) - 1px);line-height:1.5;color:#35608a}
+.zh p{margin:0 0 12px}
+.zh p:last-child{margin-bottom:0}
+body.mode-ja .zh{display:none}
+body.mode-cn .ja{display:none}
+footer{max-width:1500px;margin:0 auto;padding:0 30px 50px;font-size:13px;color:var(--muted)}
+footer .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+footer p{margin:0 0 8px}
+footer p:last-child{margin-bottom:0}
+footer strong{color:var(--navy)}
+footer .links a{display:inline-block;margin:2px 14px 2px 0}
+footer table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+footer th,footer td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+footer th{color:var(--navy);white-space:nowrap}
+@media(max-width:1000px){.top{flex-direction:column;align-items:flex-start;padding:20px}.top-side{text-align:left}.layout{grid-template-columns:minmax(0,1fr);padding:0 16px 30px;margin-top:14px}aside{position:static}nav ol{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{padding:10px 16px}.reading-note{padding:0 16px}footer{padding:0 16px 36px}}
+@media(max-width:520px){nav ol{grid-template-columns:1fr}section{padding:18px 16px}.top h1{font-size:23px}.top .h1-sub{display:block;margin:4px 0 0}}
+@media print{@page{size:A4 portrait;margin:14mm}body{background:#fff;font-size:12pt}.skip,.controls,.reading-note,aside{display:none}.top{display:block;background:#fff;color:#000;border-bottom:2px solid #1f4e79;border-radius:0;padding:0 0 8px}.top .kicker,.top .meta{color:#333;opacity:1}.top h1 rt,.top rt{color:#555}.top-side{display:none}.layout{display:block;max-width:none;margin:0;padding:0}section{break-before:page;border:0;border-radius:0;padding:0;margin:0}section:first-of-type{break-before:auto}.page-head{margin-bottom:6px}.ja{display:block!important;font-size:11.2pt;line-height:1.95}.zh{display:block!important;background:#fff;border-left:3px solid #9fc0df;font-size:9.8pt;line-height:1.7;margin-top:10px}h2{font-size:15pt}.zh h2{font-size:13pt}footer{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="mode-both size-m">
+<a class="skip" href="#p01">本文へ移動</a>
+<header class="top">
+  <div>
+    <p class="kicker">Phase2 ｜ 発注勧告・入荷予定・発注スケジュール</p>
+    <h1><ruby>単体<rt>たんたい</rt></ruby><ruby>結果<rt>けっか</rt></ruby>レビュー<span class="h1-sub">説明話術</span></h1>
+    <p class="meta">2026年12月2日 ｜ 12ページ ｜ 約15分（質疑応答は別枠） ｜ 本文4,536字 ｜ 版：初版</p>
+  </div>
+  <div class="top-side">
+    <strong>15:00</strong><span>読み上げ目安</span>
+    <strong>900秒</strong><span>12ページ合計</span>
+  </div>
+</header>
+<div class="controls" role="group" aria-label="表示設定">
+  <div class="control-group">
+    <span class="control-label">表示</span>
+    <button type="button" data-mode="both" aria-pressed="true">日本語＋中文</button>
+    <button type="button" data-mode="ja" aria-pressed="false">日本語のみ</button>
+    <button type="button" data-mode="cn" aria-pressed="false">中文のみ</button>
+  </div>
+  <div class="control-group">
+    <span class="control-label">文字サイズ</span>
+    <button type="button" data-size="s" aria-pressed="false">小</button>
+    <button type="button" data-size="m" aria-pressed="true">標準</button>
+    <button type="button" data-size="l" aria-pressed="false">大</button>
+  </div>
+</div>
+<div class="reading-note">
+  <div class="box">
+    <strong>読み方メモ（読み上げ対象外）</strong>
+    <p>Layer⓪＝レイヤーゼロ、Layer①＝レイヤーいち、Layer②＝レイヤーに、Layer③＝レイヤーさん、GCS＝ジーシーエス、dborder＝ディービーオーダー、SII＝エスアイアイ、LAST＝ラスト、LAST_SUB＝ラストサブ、UNMATCHED＝アンマッチド、PC・CK＝ピーシー・シーケー、LT＝エルティー。</p>
+    <p>数値メモ：全126件／判定済み56／OK55／NG1／保留5／無効2／未実施63。消化率44.4%、合格率98.2%、不具合票登録率1.8%。</p>
+    <p>振り仮名は読みません。見出しとこのメモも読み上げ対象外です。日本語の漢字には振り仮名を付けています。</p>
+  </div>
+</div>
+<div class="layout">
+  <aside>
+    <nav aria-label="12ページの目次"><ol>
+<li><a href="#p01" class="active"><span class="no">01</span>単体テスト結果レビュー</a></li>
+<li><a href="#p02"><span class="no">02</span>レビュー範囲と判定の前提</a></li>
+<li><a href="#p03"><span class="no">03</span>実施結果サマリ</a></li>
+<li><a href="#p04"><span class="no">04</span>テスト率・bug率の定義</a></li>
+<li><a href="#p05"><span class="no">05</span>発注勧告：Layer⓪のテスト結果</a></li>
+<li><a href="#p06"><span class="no">06</span>発注勧告：DB取込の未検証範囲</a></li>
+<li><a href="#p07"><span class="no">07</span>入荷予定：主要テストと保留事項</a></li>
+<li><a href="#p08"><span class="no">08</span>発注スケジュール：40件の確認ポイント</a></li>
+<li><a href="#p09"><span class="no">09</span>不具合KK-01：修正・再テストの確認</a></li>
+<li><a href="#p10"><span class="no">10</span>残テストと遺留リスク</a></li>
+<li><a href="#p11"><span class="no">11</span>設計・期待結果の整合</a></li>
+<li><a href="#p12"><span class="no">12</span>ご確認いただきたい3点</a></li>
+    </ol></nav>
+    <p class="nav-note">番号はPPTのページに対応します。各ページの目安時間は、短いページ切替を含む配分です。</p>
+  </aside>
+  <main>
+<section id="p01">
+  <div class="page-head"><span class="page-no">01 / 12</span><span class="page-time">目安 0:30 ｜ 累計 0:30</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>単体<rt>たんたい</rt></ruby>テスト<ruby>結果<rt>けっか</rt></ruby>レビュー</h2>
+    <p><ruby>本日<rt>ほんじつ</rt></ruby>は、<ruby>生鮮<rt>せいせん</rt></ruby>Sinopsの<ruby>単体<rt>たんたい</rt></ruby>テスト<ruby>結果<rt>けっか</rt></ruby>を、<ruby>十五分<rt>じゅうごふん</rt></ruby>でレビューします。<ruby>実施数<rt>じっしすう</rt></ruby>だけでなく、<ruby>何<rt>なに</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>したか、<ruby>不具合<rt>ふぐあい</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>い、<ruby>残<rt>のこ</rt></ruby>るリスクを<ruby>順<rt>じゅん</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>します。<ruby>現時点<rt>げんじてん</rt></ruby>では、<ruby>単体<rt>たんたい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>完了<rt>かんりょう</rt></ruby>と、<ruby>修正<rt>しゅうせい</rt></ruby>・<ruby>再<rt>さい</rt></ruby>テストの<ruby>完了<rt>かんりょう</rt></ruby>は<ruby>確認<rt>かくにん</rt></ruby>できません。<ruby>最後<rt>さいご</rt></ruby>に、<ruby>判定基準<rt>はんていきじゅん</rt></ruby>と<ruby>残<rt>のこ</rt></ruby>テストの<ruby>進<rt>すす</rt></ruby>め<ruby>方<rt>かた</rt></ruby>について、<ruby>三点<rt>さんてん</rt></ruby>のご<ruby>確認<rt>かくにん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>单元测试结果汇报</h2>
+    <p>今天用约15分钟汇报生鲜Sinops的单元测试结果。除了实施数量，还会依次说明确认了什么、缺陷如何处理、剩余风险。目前，无法确认单元测试整体完成，也无法确认修正与再测试完成。最后，请就判定基准和剩余测试的推进方式确认三点。</p>
+  </div>
+</section>
+<section id="p02">
+  <div class="page-head"><span class="page-no">02 / 12</span><span class="page-time">目安 0:45 ｜ 累計 1:15</span></div>
+  <div class="ja" lang="ja">
+    <h2>レビュー<ruby>範囲<rt>はんい</rt></ruby>と<ruby>判定<rt>はんてい</rt></ruby>の<ruby>前提<rt>ぜんてい</rt></ruby></h2>
+    <p><ruby>対象<rt>たいしょう</rt></ruby>は、<ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>、<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>、<ruby>発注<rt>はっちゅう</rt></ruby>スケジュールの<ruby>三<rt>さん</rt></ruby>つの<ruby>単体<rt>たんたい</rt></ruby>テスト<ruby>仕様書<rt>しようしょ</rt></ruby>です。<ruby>集計<rt>しゅうけい</rt></ruby>は、テストケースの<ruby>実際<rt>じっさい</rt></ruby>の<ruby>識別番号<rt>しきべつばんごう</rt></ruby>がある<ruby>行<rt>ぎょう</rt></ruby>から<ruby>行<rt>ぎょう</rt></ruby>っています。<ruby>元<rt>もと</rt></ruby>の<ruby>集計表<rt>しゅうけいひょう</rt></ruby>には、<ruby>勧告<rt>かんこく</rt></ruby>のレイヤーゼロの<ruby>漏<rt>もれ</rt></ruby>れと、<ruby>予定<rt>よてい</rt></ruby>の<ruby>無効二件<rt>むこうにけん</rt></ruby>の<ruby>漏<rt>もれ</rt></ruby>れがあるため、そのまま<ruby>使<rt>つか</rt></ruby>っていません。</p>
+<p>ここでのOKは、<ruby>資料<rt>しりょう</rt></ruby>に<ruby>記録<rt>きろく</rt></ruby>された<ruby>判定<rt>はんてい</rt></ruby>です。<ruby>実行<rt>じっこう</rt></ruby>ログや<ruby>出力<rt>しゅつりょく</rt></ruby>ファイル<ruby>自体<rt>じたい</rt></ruby>は<ruby>取得<rt>しゅとく</rt></ruby>しておらず、<ruby>全工程<rt>ぜんこうてい</rt></ruby>を<ruby>私<rt>わたし</rt></ruby>たちが<ruby>実証<rt>じっしょう</rt></ruby>したという<ruby>意味<rt>いみ</rt></ruby>ではありません。<ruby>入荷実績<rt>にゅうかじっせき</rt></ruby>とレイヤー<ruby>二<rt>に</rt></ruby>は<ruby>対象外<rt>たいしょうがい</rt></ruby>です。レイヤー<ruby>三<rt>さん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>も、この<ruby>添付<rt>てんぷ</rt></ruby>には<ruby>含<rt>ふく</rt></ruby>まれません。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>汇报范围与判定前提</h2>
+    <p>对象是发注劝告、入库预定、发注日程三份单元测试规格书。统计基于测试用例实际识别编号所在的行进行。原汇总表存在劝告Layer⓪遗漏和预定无效2件遗漏，因此没有直接使用。</p>
+<p>这里的OK是资料中记录的判定。执行日志和输出文件本身尚未取得，并不意味着我们已实证所有流程。入库实绩和Layer②不在范围内。Layer③的结果也不包含在该附件中。</p>
+  </div>
+</section>
+<section id="p03">
+  <div class="page-head"><span class="page-no">03 / 12</span><span class="page-time">目安 1:15 ｜ 累計 2:30</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>実施結果<rt>じっしけっか</rt></ruby>サマリ</h2>
+    <p><ruby>全体<rt>ぜんたい</rt></ruby>は<ruby>百二十六件<rt>ひゃくにじゅうろっけん</rt></ruby>で、OKが<ruby>五十五件<rt>ごじゅうごけん</rt></ruby>、NGが<ruby>一件<rt>いっけん</rt></ruby>、<ruby>保留<rt>ほりゅう</rt></ruby>が<ruby>五件<rt>ごけん</rt></ruby>、<ruby>無効<rt>むこう</rt></ruby>が<ruby>二件<rt>にけん</rt></ruby>、<ruby>未実施<rt>みじっし</rt></ruby>が<ruby>六十三件<rt>ろくじゅうさんけん</rt></ruby>です。OKとNGを<ruby>合<rt>あ</rt></ruby>わせた<ruby>判定済<rt>はんていず</rt></ruby>みは<ruby>五十六件<rt>ごじゅうろくけん</rt></ruby>で、<ruby>消化率<rt>しょうかりつ</rt></ruby>は<ruby>四十四点四<rt>よんじゅうよんてんよん</rt></ruby>パーセント、<ruby>判定済<rt>はんていず</rt></ruby>みに<ruby>対<rt>たい</rt></ruby>する<ruby>合格率<rt>ごうかくりつ</rt></ruby>は<ruby>九十八点二<rt>きゅうじゅうはちてんに</rt></ruby>パーセントです。</p>
+<p><ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>は<ruby>四十九件<rt>よんじゅうきゅうけん</rt></ruby>のうち、OK<ruby>二十四件<rt>にじゅうよんけん</rt></ruby>、NG<ruby>一件<rt>いっけん</rt></ruby>です。<ruby>保留<rt>ほりゅう</rt></ruby><ruby>一件<rt>いっけん</rt></ruby>と<ruby>未実施<rt>みじっし</rt></ruby><ruby>二十三件<rt>にじゅうさんけん</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>り、<ruby>消化率<rt>しょうかりつ</rt></ruby>は<ruby>五十一<rt>ごじゅういち</rt></ruby>パーセントです。<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>は<ruby>三十七件<rt>さんじゅうななけん</rt></ruby><ruby>中<rt>うち</rt></ruby>、OK<ruby>三十一件<rt>さんじゅういっけん</rt></ruby>、<ruby>保留<rt>ほりゅう</rt></ruby><ruby>四件<rt>よんけん</rt></ruby>、<ruby>無効二件<rt>むこうにけん</rt></ruby>で、NGはありません。<ruby>消化率<rt>しょうかりつ</rt></ruby>は<ruby>八十三点八<rt>はちじゅうさんてんはち</rt></ruby>パーセントです。<ruby>一方<rt>いっぽう</rt></ruby>、スケジュールは<ruby>四十件<rt>よんじゅうけん</rt></ruby>すべて<ruby>未実施<rt>みじっし</rt></ruby>です。</p>
+<p><ruby>合格率<rt>ごうかくりつ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くても、<ruby>未判定<rt>みはんてい</rt></ruby>の<ruby>範囲<rt>はんい</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>めた<ruby>安全性<rt>あんぜんせい</rt></ruby>や<ruby>完了<rt>かんりょう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す<ruby>数字<rt>すうじ</rt></ruby>ではありません。<ruby>無効二件<rt>むこうにけん</rt></ruby>も、<ruby>正式<rt>せいしき</rt></ruby>な<ruby>除外承認<rt>じょがいしょうにん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>するまでは<ruby>母数<rt>ぼすう</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>します。<ruby>残<rt>のこ</rt></ruby>テストは<ruby>未実施<rt>みじっし</rt></ruby>と<ruby>保留<rt>ほりゅう</rt></ruby>の<ruby>計<rt>けい</rt></ruby><ruby>六十八件<rt>ろくじゅうはちけん</rt></ruby>で、NGの<ruby>処置<rt>しょち</rt></ruby>と<ruby>無効<rt>むこう</rt></ruby>の<ruby>承認<rt>しょうにん</rt></ruby>は<ruby>別<rt>べつ</rt></ruby>に<ruby>管理<rt>かんり</rt></ruby>します。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>实施结果汇总</h2>
+    <p>整体126件，其中OK 55件、NG 1件、保留5件、无效2件、未实施63件。OK与NG合计的已判定为56件，消化率44.4%，对已判定的合格率为98.2%。</p>
+<p>发注劝告49件中，OK 24件、NG 1件。保留1件和未实施23件仍待处理，消化率51.0%。入库预定37件中，OK 31件、保留4件、无效2件，没有NG。消化率83.8%。另一方面，日程40件全部未实施。</p>
+<p>合格率高，并不表示包含未判定范围的安全性或完成。无效2件在确认正式排除批准之前，仍保留在分母中。剩余测试为未实施和保留合计68件，NG处置和无效批准另行管理。</p>
+  </div>
+</section>
+<section id="p04">
+  <div class="page-head"><span class="page-no">04 / 12</span><span class="page-time">目安 1:15 ｜ 累計 3:45</span></div>
+  <div class="ja" lang="ja">
+    <h2>テスト<ruby>率<rt>りつ</rt></ruby>・bug<ruby>率<rt>りつ</rt></ruby>の<ruby>定義<rt>ていぎ</rt></ruby></h2>
+    <p>このレビューでは、テスト<ruby>率<rt>りつ</rt></ruby>を<ruby>消化率<rt>しょうかりつ</rt></ruby>として<ruby>示<rt>しめ</rt></ruby>します。<ruby>計算<rt>けいさん</rt></ruby>は、OKとNGの<ruby>五十六件<rt>ごじゅうろくけん</rt></ruby>を<ruby>全<rt>ぜん</rt></ruby><ruby>百二十六件<rt>ひゃくにじゅうろっけん</rt></ruby>で<ruby>割<rt>わ</rt></ruby>ったものです。<ruby>保留<rt>ほりゅう</rt></ruby>と<ruby>無効<rt>むこう</rt></ruby>は、<ruby>消化済<rt>しょうかず</rt></ruby>みには<ruby>含<rt>ふく</rt></ruby>めません。<ruby>合格率<rt>ごうかくりつ</rt></ruby>は、その<ruby>五十六件<rt>ごじゅうろくけん</rt></ruby>のうちOK<ruby>五十五件<rt>ごじゅうごけん</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>です。WBSの<ruby>八十<rt>はちじゅう</rt></ruby>パーセントはタスクの<ruby>作業進捗<rt>さぎょうしんちょく</rt></ruby>で、ケース<ruby>消化率<rt>しょうかりつ</rt></ruby>とは<ruby>別指標<rt>べつしひょう</rt></ruby>です。</p>
+<p><ruby>主<rt>おも</rt></ruby>なbug<ruby>率<rt>りつ</rt></ruby>は、<ruby>不具合票登録率<rt>ふぐあいひょうとうろくりつ</rt></ruby>として、<ruby>一票<rt>いっぴょう</rt></ruby>を<ruby>判定済<rt>はんていず</rt></ruby>み<ruby>五十六件<rt>ごじゅうろくけん</rt></ruby>で<ruby>割<rt>わ</rt></ruby>った<ruby>一点八<rt>いってんはち</rt></ruby>パーセントです。NG<ruby>率<rt>りつ</rt></ruby>も、<ruby>一件<rt>いっけん</rt></ruby>を<ruby>五十六件<rt>ごじゅうろくけん</rt></ruby>で<ruby>割<rt>わ</rt></ruby>るため<ruby>同<rt>おな</rt></ruby>じ<ruby>数字<rt>すうじ</rt></ruby>ですが、ケースの<ruby>不合格<rt>ふごうかく</rt></ruby>と<ruby>票<rt>ひょう</rt></ruby>の<ruby>登録<rt>とうろく</rt></ruby>は<ruby>別<rt>べつ</rt></ruby>の<ruby>概念<rt>がいねん</rt></ruby>です。<ruby>確定<rt>かくてい</rt></ruby>した<ruby>実装不具合<rt>じっそうふぐあい</rt></ruby>の<ruby>発生率<rt>はっせいりつ</rt></ruby>ではありません。<ruby>全<rt>ぜん</rt></ruby><ruby>百二十六件<rt>ひゃくにじゅうろっけん</rt></ruby>を<ruby>分母<rt>ぶんぼ</rt></ruby>にした<ruby>零点八<rt>れいてんはち</rt></ruby>パーセントは、<ruby>母数<rt>ぼすう</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いを<ruby>示<rt>しめ</rt></ruby>す<ruby>補足<rt>ほそく</rt></ruby>にとどめます。</p>
+<p><ruby>票<rt>ひょう</rt></ruby>の<ruby>完了率<rt>かんりょうりつ</rt></ruby>は<ruby>一票中一票<rt>いっぴょうちゅういっぴょう</rt></ruby>で<ruby>百<rt>ひゃく</rt></ruby>パーセントですが、<ruby>修正率<rt>しゅうせいりつ</rt></ruby>ではありません。<ruby>修正<rt>しゅうせい</rt></ruby>と<ruby>再<rt>さい</rt></ruby>テストの<ruby>完了率<rt>かんりょうりつ</rt></ruby>は<ruby>資料上<rt>しりょうじょう</rt></ruby>、<ruby>判定<rt>はんてい</rt></ruby>できず、<ruby>零<rt>れい</rt></ruby>でも<ruby>百<rt>ひゃく</rt></ruby>でもありません。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>测试率与bug率的定义</h2>
+    <p>本次汇报中，测试率以消化率表示。计算为OK与NG共56件除以全部126件。保留和无效不计入已消化。合格率为这56件中OK 55件的比例。WBS的80%是任务工作进度，与用例消化率是不同指标。</p>
+<p>主要bug率采用缺陷票登记率，即1票除以已判定56件，为1.8%。NG率也是1件除以56件，数值相同，但用例不合格与票登记是不同概念。它不是已确定的实现缺陷发生率。以全部126件为分母的0.8%，仅作为分母差异的补充说明。</p>
+<p>票的完成率为1票中1票，即100%，但不是修正率。修正和再测试的完成率在资料上无法判定，既不是0也不是100。</p>
+  </div>
+</section>
+<section id="p05">
+  <div class="page-head"><span class="page-no">05 / 12</span><span class="page-time">目安 1:30 ｜ 累計 5:15</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>：Layer⓪のテスト<ruby>結果<rt>けっか</rt></ruby></h2>
+    <p><ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>のレイヤーゼロは<ruby>二十八件<rt>にじゅうはちけん</rt></ruby>です。OK<ruby>二十四件<rt>にじゅうよんけん</rt></ruby>、NG<ruby>一件<rt>いっけん</rt></ruby>で、<ruby>判定済<rt>はんていず</rt></ruby>みは<ruby>二十五件<rt>にじゅうごけん</rt></ruby>、<ruby>判定率<rt>はんていりつ</rt></ruby>は<ruby>八十九点三<rt>はちじゅうきゅうてんさん</rt></ruby>パーセント、<ruby>合格率<rt>ごうかくりつ</rt></ruby>は<ruby>九十六<rt>きゅうじゅうろく</rt></ruby>パーセントです。ただし、これはレイヤーゼロだけの<ruby>数字<rt>すうじ</rt></ruby>です。DB<ruby>取込<rt>とりこみ</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>む<ruby>勧告全体<rt>かんこくぜんたい</rt></ruby>の<ruby>消化率<rt>しょうかりつ</rt></ruby>は、<ruby>先<rt>さき</rt></ruby>ほどの<ruby>五十一<rt>ごじゅういち</rt></ruby>パーセントです。</p>
+<p>OK<ruby>記録<rt>きろく</rt></ruby>がある<ruby>主要点<rt>しゅようてん</rt></ruby>は、ENDを<ruby>待<rt>ま</rt></ruby>って<ruby>開始<rt>かいし</rt></ruby>すること、<ruby>十分間隔<rt>じゅっぷんかんかく</rt></ruby>のリトライ、<ruby>三回<rt>さんかい</rt></ruby>の<ruby>上限<rt>じょうげん</rt></ruby>で<ruby>中断<rt>ちゅうだん</rt></ruby>することです。<ruby>採用<rt>さいよう</rt></ruby>する<ruby>入力<rt>にゅうりょく</rt></ruby>を<ruby>一本<rt>いっぽん</rt></ruby>に<ruby>絞<rt>しぼ</rt></ruby>る<ruby>処理<rt>しょり</rt></ruby>と、LAST_SUBの<ruby>正常取得<rt>せいじょうしゅとく</rt></ruby>も<ruby>含<rt>ふく</rt></ruby>まれます。<ruby>店舗<rt>てんぽ</rt></ruby>、<ruby>先頭<rt>せんとう</rt></ruby>ゼロを<ruby>含<rt>ふく</rt></ruby>むJAN、<ruby>仕入先<rt>しいれさき</rt></ruby>のマスタ<ruby>変換<rt>へんかん</rt></ruby>、バラ<ruby>数量<rt>すうりょう</rt></ruby>を<ruby>丸<rt>まる</rt></ruby>めず<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>扱<rt>あつか</rt></ruby>う<ruby>処理<rt>しょり</rt></ruby>にもOKがあります。</p>
+<p>さらに、<ruby>空<rt>から</rt></ruby>データ、ファイル<ruby>欠落<rt>けつらく</rt></ruby>、<ruby>壊<rt>こわ</rt></ruby>れた<ruby>圧縮<rt>あっしゅく</rt></ruby>ファイルの<ruby>検知<rt>けんち</rt></ruby>、<ruby>日付<rt>ひづけ</rt></ruby>を<ruby>変換<rt>へんかん</rt></ruby>しない<ruby>処理<rt>しょり</rt></ruby>、<ruby>部門<rt>ぶもん</rt></ruby>・ゾーン・ロジック・<ruby>発注区分<rt>はっちゅうくぶん</rt></ruby>の<ruby>設定<rt>せってい</rt></ruby>、<ruby>必須欠落<rt>ひっすけつらく</rt></ruby>やレイアウト<ruby>異常<rt>いじょう</rt></ruby>、<ruby>同日<rt>どうじつ</rt></ruby>の<ruby>全件<rt>ぜんけん</rt></ruby><ruby>洗替<rt>あらいがえ</rt></ruby><ruby>再実行<rt>さいじっこう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>するケースにOKが<ruby>記録<rt>きろく</rt></ruby>されています。</p>
+<p><ruby>残<rt>のこ</rt></ruby>りは、GCSの<ruby>正常配置<rt>せいじょうはいち</rt></ruby>と<ruby>配置失敗<rt>はいちしっぱい</rt></ruby><ruby>時<rt>とき</rt></ruby>の<ruby>検知<rt>けんち</rt></ruby>・<ruby>中断<rt>ちゅうだん</rt></ruby>が<ruby>未実施<rt>みじっし</rt></ruby>、<ruby>大量件数<rt>たいりょうけんすう</rt></ruby>の<ruby>安定性<rt>あんていせい</rt></ruby>が<ruby>保留<rt>ほりゅう</rt></ruby>です。<ruby>保留<rt>ほりゅう</rt></ruby><ruby>理由<rt>りゆう</rt></ruby>や<ruby>期限<rt>きげん</rt></ruby>は<ruby>記載<rt>きさい</rt></ruby>されていません。これらのOKだけで、GCS<ruby>配置<rt>はいち</rt></ruby>やDBへの<ruby>書込<rt>かきこみ</rt></ruby>みが<ruby>正常<rt>せいじょう</rt></ruby>だとは<ruby>判断<rt>はんだん</rt></ruby>しません。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>发注劝告：Layer⓪的测试结果</h2>
+    <p>发注劝告Layer⓪为28件。OK 24件、NG 1件，已判定25件，判定率89.3%，合格率96.0%。但这只是Layer⓪的数字。包含DB取入的劝告整体消化率是前面的51.0%。</p>
+<p>有OK记录的主要点包括：等待END后开始、10分钟间隔重试、达到3次上限时中断。还包括将采用输入缩减为一份的处理，以及LAST_SUB的正常取得。店铺、含前导零的JAN、供应商主数据转换、不四舍五入条形数量的直接处理也有OK。</p>
+<p>此外，空数据、文件缺失、损坏压缩文件检测、日期不转换处理、部门、区域、逻辑、发注区分设定、必填缺失与布局异常、当日全件替换再执行等用例均记录了OK。</p>
+<p>剩下的是GCS正常配置和配置失败时的检测、中断未实施，大批量稳定性为保留。保留理由和期限没有记载。仅凭这些OK，不能判断GCS配置或DB写入正常。</p>
+  </div>
+</section>
+<section id="p06">
+  <div class="page-head"><span class="page-no">06 / 12</span><span class="page-time">目安 1:00 ｜ 累計 6:15</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>：DB<ruby>取込<rt>とりこみ</rt></ruby>の<ruby>未検証<rt>みけんしょう</rt></ruby><ruby>範囲<rt>はんい</rt></ruby></h2>
+    <p>GCSからDBへの<ruby>取込<rt>とりこみ</rt></ruby>は、<ruby>二十一件<rt>にじゅういっけん</rt></ruby>すべて<ruby>未実施<rt>みじっし</rt></ruby>です。<ruby>到着<rt>とうちゃく</rt></ruby>した<ruby>圧縮<rt>あっしゅく</rt></ruby>ファイルの<ruby>検出<rt>けんしゅつ</rt></ruby>、<ruby>待機<rt>たいき</rt></ruby>と<ruby>上限<rt>じょうげん</rt></ruby>、コード<ruby>変換<rt>へんかん</rt></ruby>、<ruby>十三桁<rt>じゅうさんけた</rt></ruby>JANの<ruby>先頭<rt>せんとう</rt></ruby>ゼロ、<ruby>数量<rt>すうりょう</rt></ruby>のNULLや<ruby>最大値<rt>さいだいち</rt></ruby>、<ruby>日付<rt>ひづけ</rt></ruby>の<ruby>型<rt>かた</rt></ruby>と<ruby>月末<rt>げつまつ</rt></ruby>・<ruby>年末<rt>ねんまつ</rt></ruby>・うるう<ruby>日<rt>び</rt></ruby>、<ruby>不正値<rt>ふせいち</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>いが<ruby>対象<rt>たいしょう</rt></ruby>です。</p>
+<p><ruby>担当<rt>たんとう</rt></ruby>コードは<ruby>九九九九〇〇三八<rt>きゅうきゅうきゅうきゅうぜろぜろさんはち</rt></ruby>へ<ruby>期待値<rt>きたいち</rt></ruby>が<ruby>更新<rt>こうしん</rt></ruby>されていますが、このケースも<ruby>未実施<rt>みじっし</rt></ruby>です。バラ<ruby>数量<rt>すうりょう</rt></ruby>を<ruby>千倍<rt>せんばい</rt></ruby>しないこと、INSERTとUPDATE、<ruby>当日<rt>とうじつ</rt></ruby>の<ruby>同一<rt>どういつ</rt></ruby>キーではLASTを<ruby>優先<rt>ゆうせん</rt></ruby>すること、DB<ruby>切断<rt>せつだん</rt></ruby>や<ruby>権限不足<rt>けんげんぶそく</rt></ruby><ruby>時<rt>とき</rt></ruby>のエラー、<ruby>再実行<rt>さいじっこう</rt></ruby>で<ruby>重複<rt>じゅうふく</rt></ruby>させないことも、<ruby>結果<rt>けっか</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。</p>
+<p><ruby>最終<rt>さいしゅう</rt></ruby>の<ruby>書込先<rt>かきこみさき</rt></ruby>はEOBではなくdborderです。<ruby>項目値<rt>こうもくち</rt></ruby>と<ruby>重複<rt>じゅうふく</rt></ruby><ruby>防止<rt>ぼうし</rt></ruby>を、<ruby>実際<rt>じっさい</rt></ruby>のDB<ruby>結果<rt>けっか</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>約<rt>やく</rt></ruby><ruby>二十五万件<rt>にじゅうごまんけん</rt></ruby>、<ruby>二十<rt>にじゅう</rt></ruby>メガバイトはテスト<ruby>想定<rt>そうてい</rt></ruby>で、<ruby>測定<rt>そくてい</rt></ruby>した<ruby>性能<rt>せいのう</rt></ruby>ではありません。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>发注劝告：DB取入的未验证范围</h2>
+    <p>从GCS到DB的取入21件全部未实施。对象包括到达压缩文件的检测、等待与上限、代码转换、13位JAN的前导零、数量NULL与最大值、日期类型与月末、年末、闰日、非法值的处理。</p>
+<p>担当代码的期望值已更新为99990038，但该用例也未实施。条形数量不乘以1000、INSERT与UPDATE、当日同一键以LAST优先、DB断连和权限不足时的错误、重新执行不产生重复，这些结果也都需要。</p>
+<p>最终写入目标不是EOB，而是dborder。项目值和防重复需通过实际DB结果确认。约25万件、20MB是测试设想，不是实测性能。</p>
+  </div>
+</section>
+<section id="p07">
+  <div class="page-head"><span class="page-no">07 / 12</span><span class="page-time">目安 1:45 ｜ 累計 8:00</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>入荷予定<rt>にゅうかよてい</rt></ruby>：<ruby>主要<rt>しゅよう</rt></ruby>テストと<ruby>保留事項<rt>ほりゅうじこう</rt></ruby></h2>
+    <p><ruby>入荷予定<rt>にゅうかよてい</rt></ruby>は<ruby>三十一件<rt>さんじゅういっけん</rt></ruby>がOKです。<ruby>店舗<rt>てんぽ</rt></ruby>とJANのマスタ<ruby>変換<rt>へんかん</rt></ruby>、<ruby>西友<rt>せいゆう</rt></ruby><ruby>店舗<rt>てんぽ</rt></ruby>の<ruby>絞込<rt>しぼりこみ</rt></ruby>み、<ruby>伝票番号<rt>でんぴょうばんごう</rt></ruby><ruby>十桁<rt>じゅうけた</rt></ruby>と<ruby>上限後<rt>じょうげんご</rt></ruby>の<ruby>循環<rt>じゅんかん</rt></ruby>、<ruby>便<rt>びん</rt></ruby>を<ruby>入力値<rt>にゅうりょくち</rt></ruby>にかかわらず<ruby>一<rt>いち</rt></ruby>に<ruby>固定<rt>こてい</rt></ruby>する<ruby>処理<rt>しょり</rt></ruby>にOK<ruby>記録<rt>きろく</rt></ruby>があります。<ruby>数量<rt>すうりょう</rt></ruby>は<ruby>整数<rt>せいすう</rt></ruby>のバラで、<ruby>最大値<rt>さいだいち</rt></ruby>の<ruby>境界<rt>きょうかい</rt></ruby>、<ruby>入荷日<rt>にゅうかび</rt></ruby>の<ruby>優先順位<rt>ゆうせんじゅんい</rt></ruby>・<ruby>補完<rt>ほかん</rt></ruby>・<ruby>形式<rt>けいしき</rt></ruby>も<ruby>対象<rt>たいしょう</rt></ruby>です。</p>
+<p>PC・CKと<ruby>単品<rt>たんぴん</rt></ruby>の<ruby>統合<rt>とうごう</rt></ruby>、<ruby>店<rt>てん</rt></ruby>・<ruby>伝票<rt>でんぴょう</rt></ruby>・<ruby>商品<rt>しょうひん</rt></ruby>・<ruby>発注日<rt>はっちゅうび</rt></ruby>の<ruby>同一<rt>どういつ</rt></ruby>キーで<ruby>数量<rt>すうりょう</rt></ruby>を<ruby>合算<rt>がっさん</rt></ruby>し、<ruby>違<rt>ちが</rt></ruby>うキーは<ruby>分<rt>わ</rt></ruby>ける<ruby>処理<rt>しょり</rt></ruby>、ZIPの<ruby>後<rt>あと</rt></ruby>にENDを<ruby>正常配置<rt>せいじょうはいち</rt></ruby>する<ruby>処理<rt>しょり</rt></ruby>、<ruby>再実行<rt>さいじっこう</rt></ruby>にもOKがあります。SIIの<ruby>発注日取得<rt>はっちゅうびしゅとく</rt></ruby>と、<ruby>不一致<rt>ふいっち</rt></ruby>をUNMATCHEDへ<ruby>除外<rt>じょがい</rt></ruby>する<ruby>流<rt>なが</rt></ruby>れもOKですが、<ruby>検索<rt>けんさく</rt></ruby>キーは<ruby>設計<rt>せっけい</rt></ruby>の<ruby>三<rt>さん</rt></ruby>キーとケースの<ruby>四<rt>よん</rt></ruby>キーが<ruby>一致<rt>いっち</rt></ruby>しておらず、<ruby>適合<rt>てきごう</rt></ruby>を<ruby>確定<rt>かくてい</rt></ruby>できません。</p>
+<p><ruby>保留<rt>ほりゅう</rt></ruby><ruby>四件<rt>よんけん</rt></ruby>のうち<ruby>三件<rt>さんけん</rt></ruby>は、<ruby>抽出時<rt>ちゅうしゅつじ</rt></ruby>の<ruby>三<rt>さん</rt></ruby>キー<ruby>集計<rt>しゅうけい</rt></ruby>とセンターから<ruby>仕入先<rt>しいれさき</rt></ruby>への<ruby>変換<rt>へんかん</rt></ruby>、<ruby>前日<rt>ぜんじつ</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>む<ruby>日付境界<rt>ひづけきょうかい</rt></ruby>と<ruby>削除<rt>さくじょ</rt></ruby>フラグ、<ruby>同一<rt>どういつ</rt></ruby>キーの<ruby>数量合算<rt>すうりょうがっさん</rt></ruby>です。<ruby>備考<rt>びこう</rt></ruby>は、DBGET<ruby>開発中<rt>かいはつちゅう</rt></ruby>で<ruby>連携<rt>れんけい</rt></ruby>テスト<ruby>時<rt>じ</rt></ruby>に<ruby>検証<rt>けんしょう</rt></ruby>、となっています。もう<ruby>一件<rt>いっけん</rt></ruby>はGCSアップロード<ruby>失敗時<rt>しっぱいじ</rt></ruby>に<ruby>中断<rt>ちゅうだん</rt></ruby>し、ENDを<ruby>出<rt>だ</rt></ruby>さない<ruby>確認<rt>かくにん</rt></ruby>で、<ruby>西友<rt>せいゆう</rt></ruby>GCS<ruby>開発中<rt>かいはつちゅう</rt></ruby>という<ruby>記載<rt>きさい</rt></ruby>です。<ruby>連携<rt>れんけい</rt></ruby>への<ruby>移管<rt>いかん</rt></ruby>は<ruby>提案<rt>ていあん</rt></ruby>で、<ruby>正式<rt>せいしき</rt></ruby>な<ruby>承認<rt>しょうにん</rt></ruby>は<ruby>未確認<rt>みかくにん</rt></ruby>です。</p>
+<p><ruby>無効二件<rt>むこうにけん</rt></ruby>は、<ruby>必須欠落<rt>ひっすけつらく</rt></ruby>、<ruby>非数値<rt>ひすうち</rt></ruby>、<ruby>不正日付<rt>ふせいひづけ</rt></ruby>などを<ruby>発生<rt>はっせい</rt></ruby>しないとしたものです。ただし<ruby>便<rt>びん</rt></ruby>の<ruby>元<rt>もと</rt></ruby>データ<ruby>欠落<rt>けつらく</rt></ruby>は、<ruby>固定一<rt>こていいち</rt></ruby>の<ruby>仕様<rt>しよう</rt></ruby>と<ruby>分<rt>わ</rt></ruby>けて<ruby>考<rt>かんが</rt></ruby>えます。<ruby>入力保証<rt>にゅうりょくほしょう</rt></ruby>とケースの<ruby>書直<rt>かきなお</rt></ruby>し<ruby>要否<rt>ようひ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。NG<ruby>票<rt>ひょう</rt></ruby>がないことだけでは、<ruby>残<rt>のこ</rt></ruby>るリスクを<ruby>否定<rt>ひてい</rt></ruby>できません。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>入库预定：主要测试与保留事项</h2>
+    <p>入库预定有31件OK。店铺和JAN主数据转换、西友店铺筛选、传票号10位及上限后的循环、无论输入值如何都将便固定为1的处理均有OK记录。数量为整数条形，最大值边界、入库日优先顺序、补全、格式也是对象。</p>
+<p>PC・CK与单品整合、按店铺、传票、商品、发注日的同一键合计数量并将不同键分开的处理、ZIP之后正常配置END的处理、重新执行也有OK。SII发注日取得和不一致行排除到UNMATCHED的流程也有OK，但检索键在设计上为3键、用例为4键，不一致，无法确定是否符合设计。</p>
+<p>保留4件中3件是抽取时的3键汇总与从中心到供应商的转换、包含前日的日期边界和删除标志、同一键的数量合计。备注为DBGET开发中、连接测试时验证。另一件是GCS上传失败时中断、不输出END的确认，记载为西友GCS开发中。移交到连接测试是提案，正式批准尚未确认。</p>
+<p>无效2件是将必填缺失、非数值、非法日期等视为“不会发生”的用例。但便的原始数据缺失，应与固定为1的规格分开考虑。需确认输入保证和用例是否需要改写。仅凭没有NG票，不能否定剩余风险。</p>
+  </div>
+</section>
+<section id="p08">
+  <div class="page-head"><span class="page-no">08 / 12</span><span class="page-time">目安 1:30 ｜ 累計 9:30</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>発注<rt>はっちゅう</rt></ruby>スケジュール：40<ruby>件<rt>けん</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>ポイント</h2>
+    <p><ruby>発注<rt>はっちゅう</rt></ruby>スケジュールは、<ruby>準備<rt>じゅんび</rt></ruby>された<ruby>四十件<rt>よんじゅうけん</rt></ruby>がすべて<ruby>未実施<rt>みじっし</rt></ruby>です。まず、<ruby>上流<rt>じょうりゅう</rt></ruby><ruby>五入力<rt>ごにゅうりょく</rt></ruby>とEND<ruby>待機<rt>たいき</rt></ruby>、タイムアウトを<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>通常側<rt>つうじょうがわ</rt></ruby>は<ruby>階層<rt>かいそう</rt></ruby><ruby>六<rt>ろく</rt></ruby>から<ruby>十一<rt>じゅういち</rt></ruby>の<ruby>六<rt>ろく</rt></ruby>パターンと<ruby>優先順位<rt>ゆうせんじゅんい</rt></ruby>、<ruby>多部門<rt>たぶもん</rt></ruby>の<ruby>最頻値<rt>さいひんち</rt></ruby>、<ruby>休日<rt>きゅうじつ</rt></ruby>、<ruby>当日<rt>とうじつ</rt></ruby>から<ruby>二十一日後<rt>にじゅういちにちご</rt></ruby>までの<ruby>二十二日<rt>にじゅうににち</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>、<ruby>月末<rt>げつまつ</rt></ruby>・<ruby>年末<rt>ねんまつ</rt></ruby>・うるう<ruby>日<rt>び</rt></ruby>が<ruby>対象<rt>たいしょう</rt></ruby>です。<ruby>曜日<rt>ようび</rt></ruby>は<ruby>日曜一<rt>にちよういち</rt></ruby>、<ruby>便一<rt>びんいち</rt></ruby>、<ruby>部門四<rt>ぶもんよん</rt></ruby>の<ruby>設定<rt>せってい</rt></ruby>、<ruby>空<rt>から</rt></ruby>テキストでもZIPとENDを<ruby>出<rt>だ</rt></ruby>す<ruby>条件<rt>じょうけん</rt></ruby>も<ruby>確認<rt>かくにん</rt></ruby>します。</p>
+<p>PC・CKはSQLを<ruby>基準<rt>きじゅん</rt></ruby>に、<ruby>七日前<rt>なのかまえ</rt></ruby>から<ruby>二十八日後<rt>にじゅうはちにちご</rt></ruby>までの<ruby>三十六日窓<rt>さんじゅうろくにちまど</rt></ruby>、<ruby>店九九九<rt>てんきゅうきゅうきゅう</rt></ruby>と<ruby>千五百超<rt>せんごひゃくちょう</rt></ruby>の<ruby>絞込<rt>しぼりこみ</rt></ruby>み、<ruby>千五百<rt>せんごひゃく</rt></ruby>と<ruby>千五百一<rt>せんごひゃくいち</rt></ruby>の<ruby>境界<rt>きょうかい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>二時二十九分五十九秒<rt>にじにじゅうきゅうふんごじゅうびょう</rt></ruby>と<ruby>二時三十分<rt>にじさんじゅっぷん</rt></ruby>のLT<ruby>境界<rt>きょうかい</rt></ruby>、<ruby>最小一<rt>さいしょういち</rt></ruby>、<ruby>便<rt>びん</rt></ruby>ゼロの<ruby>除外<rt>じょがい</rt></ruby>と<ruby>最終便一<rt>さいしゅうびんいち</rt></ruby>も<ruby>含<rt>ふく</rt></ruby>みます。<ruby>採用順<rt>さいようじゅん</rt></ruby>は、<ruby>件数<rt>けんすう</rt></ruby>、<ruby>理想<rt>りそう</rt></ruby>LT、<ruby>基本<rt>きほん</rt></ruby>ロック<ruby>日数<rt>にっすう</rt></ruby>の<ruby>降順<rt>こうじゅん</rt></ruby>、ロック<ruby>時刻<rt>じこく</rt></ruby>の<ruby>昇順<rt>しょうじゅん</rt></ruby>です。</p>
+<p><ruby>店九九九<rt>てんきゅうきゅうきゅう</rt></ruby>の<ruby>西友店<rt>せいゆうてん</rt></ruby>マスタ<ruby>展開<rt>てんかい</rt></ruby>と<ruby>個店<rt>こてん</rt></ruby>・<ruby>曜日<rt>ようび</rt></ruby><ruby>優先<rt>ゆうせん</rt></ruby>、PC・CK<ruby>優先<rt>ゆうせん</rt></ruby>の<ruby>統合<rt>とうごう</rt></ruby>、<ruby>異<rt>こと</rt></ruby>なる<ruby>部門<rt>ぶもん</rt></ruby>や<ruby>納品日<rt>のうひんび</rt></ruby>の<ruby>併存<rt>へいぞん</rt></ruby>も<ruby>検証<rt>けんしょう</rt></ruby>します。<ruby>失敗時<rt>しっぱいじ</rt></ruby>は<ruby>正常分<rt>せいじょうぶん</rt></ruby>だけ<ruby>送<rt>おく</rt></ruby>らずジョブ<ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>中断<rt>ちゅうだん</rt></ruby>し、<ruby>通知<rt>つうち</rt></ruby>、ゼロ<ruby>件<rt>けん</rt></ruby>、<ruby>再実行<rt>さいじっこう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>最大<rt>さいだい</rt></ruby><ruby>六千万件<rt>ろくせんまんけん</rt></ruby>、<ruby>二点五<rt>にてんご</rt></ruby>ギガバイトは<ruby>未測定<rt>みそくてい</rt></ruby>の<ruby>想定<rt>そうてい</rt></ruby>です。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>发注日程：40件的确认要点</h2>
+    <p>发注日程准备的40件全部未实施。首先确认上游5输入、END等待、超时。通常侧对象为层级6至11的6种模式和优先顺序、多部门的最频值、假日、当日到21天后的22天展开、月末、年末、闰日。星期为周日1、便1、部门4的设定，以及空文本也输出ZIP和END的条件也需确认。</p>
+<p>PC・CK以SQL为基准，确认7天前到28天后的36天窗口、店铺999和1500以上的筛选、1500与1501的边界。还包括2时29分59秒与2时30分的LT边界、最小1、便0的排除和最终便1。采用顺序为件数、理想LT、基本锁定天数降序，锁定时刻升序。</p>
+<p>店铺999的西友店铺主数据展开与个别店、星期优先，PC・CK优先的整合，不同部门和纳品日的并存也要验证。失败时不只发送正常部分，而是中断整个作业，并确认通知、零件、重新执行。最大6000万件、2.5GB是未测定的设想。</p>
+  </div>
+</section>
+<section id="p09">
+  <div class="page-head"><span class="page-no">09 / 12</span><span class="page-time">目安 1:45 ｜ 累計 11:15</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>不具合<rt>ふぐあい</rt></ruby>KK-01：<ruby>修正<rt>しゅうせい</rt></ruby>・<ruby>再<rt>さい</rt></ruby>テストの<ruby>確認<rt>かくにん</rt></ruby></h2>
+    <p><ruby>登録<rt>とうろく</rt></ruby>された<ruby>実際<rt>じっさい</rt></ruby>の<ruby>不具合票<rt>ふぐあいひょう</rt></ruby>はKK-01の<ruby>一票<rt>いっぴょう</rt></ruby>です。<ruby>十二月一日<rt>じゅうにがつついたち</rt></ruby>、<ruby>重要度<rt>じゅうようど</rt></ruby>は<ruby>低<rt>てい</rt></ruby>と<ruby>記載<rt>きさい</rt></ruby>されています。<ruby>対象<rt>たいしょう</rt></ruby>ケースは、<ruby>二<rt>ふた</rt></ruby>つのファイルに、JAN・<ruby>店<rt>てん</rt></ruby>・<ruby>仕入先<rt>しいれさき</rt></ruby>・<ruby>納品日<rt>のうひんび</rt></ruby>・<ruby>便一<rt>びんいち</rt></ruby>という<ruby>同<rt>おな</rt></ruby>じ<ruby>五<rt>ご</rt></ruby>キーを<ruby>与<rt>あた</rt></ruby>えたものです。レイヤーゼロの<ruby>期待値<rt>きたいち</rt></ruby>は、LAST_SUBの<ruby>後行<rt>こうこう</rt></ruby>を<ruby>採用<rt>さいよう</rt></ruby>して<ruby>数量二十<rt>すうりょうにじゅう</rt></ruby>です。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>票<rt>ひょう</rt></ruby>にはLASTの<ruby>数量十<rt>すうりょうじゅう</rt></ruby>になったと<ruby>記載<rt>きさい</rt></ruby>されています。<ruby>私<rt>わたし</rt></ruby>たちが<ruby>出力<rt>しゅつりょく</rt></ruby>の<ruby>実物<rt>じつぶつ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>した<ruby>結果<rt>けっか</rt></ruby>ではありません。</p>
+<p><ruby>現象欄<rt>げんしょうらん</rt></ruby>は、<ruby>入力<rt>にゅうりょく</rt></ruby>ファイルごとに<ruby>行番号<rt>ぎょうばんごう</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>り<ruby>直<rt>なお</rt></ruby>すため、<ruby>後行<rt>こうこう</rt></ruby>の<ruby>順序<rt>じゅんじょ</rt></ruby>が<ruby>保持<rt>ほじ</rt></ruby>されないという<ruby>説明<rt>せつめい</rt></ruby>です。<ruby>原因欄<rt>げんいんらん</rt></ruby>には、<ruby>業務上<rt>ぎょうむじょう</rt></ruby>はLASTが<ruby>当日<rt>とうじつ</rt></ruby>、LAST_SUBが<ruby>翌日以降<rt>よくじついこう</rt></ruby>で<ruby>納期<rt>のうき</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なり、<ruby>同<rt>おな</rt></ruby>じキーにはならない、という<ruby>回答<rt>かいとう</rt></ruby>があります。この<ruby>説明<rt>せつめい</rt></ruby>で<ruby>票<rt>ひょう</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>は<ruby>完了<rt>かんりょう</rt></ruby>ですが、ケースの<ruby>判定<rt>はんてい</rt></ruby>はNGのままです。</p>
+<p><ruby>対応内容<rt>たいおうないよう</rt></ruby>、<ruby>修正者<rt>しゅうせいしゃ</rt></ruby>、<ruby>修正日<rt>しゅうせいび</rt></ruby>、<ruby>再<rt>さい</rt></ruby>テスト、<ruby>横展開<rt>よこてんかい</rt></ruby>の<ruby>欄<rt>らん</rt></ruby>は<ruby>空<rt>から</rt></ruby>です。したがって、<ruby>票<rt>ひょう</rt></ruby>を<ruby>閉<rt>と</rt></ruby>じたこと、コードを<ruby>修正<rt>しゅうせい</rt></ruby>したこと、<ruby>再<rt>さい</rt></ruby>テストに<ruby>合格<rt>ごうかく</rt></ruby>したことを<ruby>分<rt>わ</rt></ruby>けて<ruby>扱<rt>あつか</rt></ruby>います。<ruby>修正済<rt>しゅうせいず</rt></ruby>みかは<ruby>資料上<rt>しりょうじょう</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>できず、<ruby>未修正<rt>みしゅうせい</rt></ruby>と<ruby>断定<rt>だんてい</rt></ruby>することもできません。</p>
+<p>もう<ruby>一<rt>いち</rt></ruby>つ、<ruby>未実施<rt>みじっし</rt></ruby>のDB<ruby>取込<rt>とりこみ</rt></ruby>ケースは、<ruby>同<rt>おな</rt></ruby>じキーでLAST<ruby>優先<rt>ゆうせん</rt></ruby>を<ruby>期待<rt>きたい</rt></ruby>しています。レイヤーゼロの<ruby>後行優先<rt>こうこうゆうせん</rt></ruby>とDB<ruby>段階<rt>だんかい</rt></ruby>の<ruby>優先<rt>ゆうせん</rt></ruby>を、<ruby>処理<rt>しょり</rt></ruby>ごとに<ruby>合意<rt>ごうい</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>があります。<ruby>業務上<rt>ぎょうむじょう</rt></ruby><ruby>発生<rt>はっせい</rt></ruby>しないことの<ruby>根拠<rt>こんきょ</rt></ruby>と<ruby>対象外承認<rt>たいしょうがいしょうにん</rt></ruby>で<ruby>閉<rt>と</rt></ruby>じるのか、<ruby>修正<rt>しゅうせい</rt></ruby>して<ruby>再<rt>さい</rt></ruby>テストするのかを<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>未承認<rt>みしょうにん</rt></ruby>の<ruby>優先<rt>ゆうせん</rt></ruby>ロジックを、こちらで<ruby>選<rt>えら</rt></ruby>びません。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>缺陷KK-01：修正与再测试的确认</h2>
+    <p>实际登记的缺陷票只有KK-01一票。12月1日，重要度记载为低。对象用例是给两个文件赋予JAN、店铺、供应商、纳品日、便1这同一5键的用例。Layer⓪的期望值是采用LAST_SUB的后行，数量20。另一方面，票中记载实际变为LAST的数量10。这并不是我们确认输出实物后的结果。</p>
+<p>现象栏说明：由于按输入文件重新编排行号，后行顺序无法保持。原因栏的回答是：业务上LAST为当日、LAST_SUB为次日以后，纳期不同，不会成为同一键。基于该说明，票的状态为完成，但用例判定仍为NG。</p>
+<p>应对内容、修正者、修正日、再测试、横向展开栏均为空。因此，票的关闭、代码修正、再测试合格要分开处理。资料上无法确认是否已修正，也不能断定未修正。</p>
+<p>另一点，未实施的DB取入用例期望同一键LAST优先。Layer⓪的后行优先与DB阶段的优先，需要按处理阶段达成一致。需确认是以业务上不发生的根据和对象外批准来关闭，还是修正后重新测试。未获批准的优先逻辑，我们不代为选择。</p>
+  </div>
+</section>
+<section id="p10">
+  <div class="page-head"><span class="page-no">10 / 12</span><span class="page-time">目安 1:30 ｜ 累計 12:45</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>残<rt>のこ</rt></ruby>テストと<ruby>遺留<rt>いりゅう</rt></ruby>リスク</h2>
+    <p><ruby>残<rt>のこ</rt></ruby>テスト<ruby>六十八件<rt>ろくじゅうはちけん</rt></ruby>は、<ruby>未実施<rt>みじっし</rt></ruby><ruby>六十三件<rt>ろくじゅうさんけん</rt></ruby>と<ruby>保留<rt>ほりゅう</rt></ruby><ruby>五件<rt>ごけん</rt></ruby>です。<ruby>未実施<rt>みじっし</rt></ruby>は、<ruby>勧告<rt>かんこく</rt></ruby>のGCS<ruby>関連<rt>かんれん</rt></ruby><ruby>二件<rt>にけん</rt></ruby>、DB<ruby>取込<rt>とりこみ</rt></ruby><ruby>二十一件<rt>にじゅういっけん</rt></ruby>、スケジュール<ruby>四十件<rt>よんじゅうけん</rt></ruby>です。<ruby>保留<rt>ほりゅう</rt></ruby>は、<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>の<ruby>四件<rt>よんけん</rt></ruby>と、<ruby>勧告<rt>かんこく</rt></ruby>の<ruby>大量件数<rt>たいりょうけんすう</rt></ruby><ruby>一件<rt>いっけん</rt></ruby>です。これとは<ruby>別<rt>べつ</rt></ruby>に、NG<ruby>一件<rt>いっけん</rt></ruby>の<ruby>処置<rt>しょち</rt></ruby>と<ruby>無効二件<rt>むこうにけん</rt></ruby>の<ruby>承認<rt>しょうにん</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>ります。</p>
+<p><ruby>優先<rt>ゆうせん</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>として<ruby>提案<rt>ていあん</rt></ruby>するのは、<ruby>最終<rt>さいしゅう</rt></ruby>DBとGCSまでの<ruby>一連<rt>いちれん</rt></ruby>の<ruby>到達<rt>とうたつ</rt></ruby>、DBGETの<ruby>数量<rt>すうりょう</rt></ruby>と<ruby>日付<rt>ひづけ</rt></ruby>、<ruby>失敗時<rt>しっぱいじ</rt></ruby>にENDを<ruby>出<rt>だ</rt></ruby>さない<ruby>制御<rt>せいぎょ</rt></ruby>です。SIIの<ruby>基準<rt>きじゅん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>う<ruby>既存<rt>きそん</rt></ruby>OKの<ruby>再確認<rt>さいかくにん</rt></ruby>、<ruby>同一<rt>どういつ</rt></ruby>キーの<ruby>競合<rt>きょうごう</rt></ruby>を<ruby>対象外<rt>たいしょうがい</rt></ruby>として<ruby>閉<rt>と</rt></ruby>じる<ruby>判断<rt>はんだん</rt></ruby>、<ruby>大量<rt>たいりょう</rt></ruby>データと<ruby>再実行<rt>さいじっこう</rt></ruby>の<ruby>未検証<rt>みけんしょう</rt></ruby><ruby>部分<rt>ぶぶん</rt></ruby>も<ruby>重要<rt>じゅうよう</rt></ruby>です。ここで<ruby>新<rt>あたら</rt></ruby>しい<ruby>重大度<rt>じゅうようど</rt></ruby>や、<ruby>許容<rt>きょよう</rt></ruby>する<ruby>不具合率<rt>ふぐあいりつ</rt></ruby>の<ruby>閾値<rt>しきいち</rt></ruby>は<ruby>設定<rt>せってい</rt></ruby>しません。</p>
+<p><ruby>完了条件<rt>かんりょうじょうけん</rt></ruby>は、<ruby>未実施<rt>みじっし</rt></ruby>ケースに<ruby>実結果<rt>じつけっか</rt></ruby>とログ・<ruby>出力<rt>しゅつりょく</rt></ruby>の<ruby>証拠<rt>しょうこ</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けることです。<ruby>保留<rt>ほりゅう</rt></ruby>を<ruby>連携<rt>れんけい</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>す<ruby>場合<rt>ばあい</rt></ruby>は、ケース<ruby>番号<rt>ばんごう</rt></ruby>、<ruby>担当<rt>たんとう</rt></ruby>、<ruby>期限<rt>きげん</rt></ruby>、<ruby>移管先<rt>いかんさき</rt></ruby>での<ruby>完了条件<rt>かんりょうじょうけん</rt></ruby>を<ruby>承認<rt>しょうにん</rt></ruby>し、<ruby>結果<rt>けっか</rt></ruby>を<ruby>追<rt>お</rt></ruby>える<ruby>状態<rt>じょうたい</rt></ruby>にします。NGの<ruby>処置<rt>しょち</rt></ruby>と<ruby>無効<rt>むこう</rt></ruby>の<ruby>理由<rt>りゆう</rt></ruby>も<ruby>承認<rt>しょうにん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。</p>
+<p><ruby>大量件数<rt>たいりょうけんすう</rt></ruby>の<ruby>保留<rt>ほりゅう</rt></ruby><ruby>理由<rt>りゆう</rt></ruby>や<ruby>期限<rt>きげん</rt></ruby>は<ruby>未記載<rt>みきさい</rt></ruby>です。また、<ruby>実施済<rt>じっしず</rt></ruby>みで<ruby>添付<rt>てんぷ</rt></ruby>に<ruby>未反映<rt>みはんえい</rt></ruby>のものがあるか、WBSとの<ruby>範囲<rt>はんい</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いも<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>担当<rt>たんとう</rt></ruby>や<ruby>期限<rt>きげん</rt></ruby>は、これから<ruby>決<rt>き</rt></ruby>める<ruby>項目<rt>こうもく</rt></ruby>として<ruby>扱<rt>あつか</rt></ruby>います。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>剩余测试与遗留风险</h2>
+    <p>剩余测试68件，为未实施63件和保留5件。未实施为劝告GCS相关2件、DB取入21件、日程40件。保留为入库预定4件和劝告大批量1件。此外，NG 1件的处置和无效2件的批准仍待处理。</p>
+<p>作为优先确认提出的是：到达最终DB和GCS的一连串流程、DBGET的数量和日期、失败时不输出END的控制。按SII基准不同的既有OK再确认、将同一键冲突判断作为对象外关闭、大量数据和重新执行的未验证部分也很重要。这里不设定新的重大度或允许的缺陷率阈值。</p>
+<p>完成条件是给未实施用例附上实际结果以及日志、输出证据。将保留项移交连接测试时，需批准用例编号、担当、期限、移交后的完成条件，使结果可追踪。NG处置和无效理由也需要批准。</p>
+<p>大批量的保留理由和期限未记载。另外，还要确认是否存在已实施但未反映到附件中的结果，以及与WBS范围的不同。担当和期限作为今后要决定的项目处理。</p>
+  </div>
+</section>
+<section id="p11">
+  <div class="page-head"><span class="page-no">11 / 12</span><span class="page-time">目安 1:15 ｜ 累計 14:00</span></div>
+  <div class="ja" lang="ja">
+    <h2><ruby>設計<rt>せっけい</rt></ruby>・<ruby>期待結果<rt>きたいけっか</rt></ruby>の<ruby>整合<rt>せいごう</rt></ruby></h2>
+    <p><ruby>現行<rt>げんこう</rt></ruby>の<ruby>回答反映版<rt>かいとうはんえいばん</rt></ruby>では、<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>のSII<ruby>検索<rt>けんさく</rt></ruby>は、<ruby>店<rt>てん</rt></ruby>・<ruby>部門<rt>ぶもん</rt></ruby>・<ruby>納品日<rt>のうひんび</rt></ruby>の<ruby>三<rt>さん</rt></ruby>キーで、<ruby>仕入先<rt>しいれさき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いません。<ruby>一致<rt>いっち</rt></ruby>しない<ruby>場合<rt>ばあい</rt></ruby>は<ruby>前日<rt>ぜんじつ</rt></ruby>の<ruby>日付<rt>ひづけ</rt></ruby>で<ruby>埋<rt>う</rt></ruby>めず、UNMATCHEDに<ruby>残<rt>のこ</rt></ruby>して<ruby>除外<rt>じょがい</rt></ruby>します。ケースの<ruby>手順<rt>てじゅん</rt></ruby>と<ruby>期待結果<rt>きたいけっか</rt></ruby>はこの<ruby>流<rt>なが</rt></ruby>れに<ruby>更新済<rt>こうしんず</rt></ruby>みですが、<ruby>前提<rt>ぜんてい</rt></ruby>と<ruby>期待<rt>きたい</rt></ruby>のキーは<ruby>四<rt>よっ</rt></ruby>つで、OK<ruby>記録<rt>きろく</rt></ruby>があります。<ruby>表題<rt>ひょうだい</rt></ruby>と<ruby>確認方法<rt>かくにんほうほう</rt></ruby>には<ruby>前日<rt>ぜんじつ</rt></ruby>やWARNの<ruby>旧記載<rt>きゅうきさい</rt></ruby>があり、<ruby>設計<rt>せっけい</rt></ruby>にも<ruby>古<rt>ふる</rt></ruby>い<ruby>補完<rt>ほかん</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っています。<ruby>基準<rt>きじゅん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて、ケースと<ruby>証拠<rt>しょうこ</rt></ruby>を<ruby>再確認<rt>さいかくにん</rt></ruby>します。</p>
+<p>スケジュールはSQLとマッピングが<ruby>店舗<rt>てんぽ</rt></ruby>コード<ruby>四桁<rt>よんけた</rt></ruby>なのに<ruby>対<rt>たい</rt></ruby>し、<ruby>店九九九<rt>てんきゅうきゅうきゅう</rt></ruby>の<ruby>展開<rt>てんかい</rt></ruby>ケースは<ruby>六桁<rt>ろくけた</rt></ruby>を<ruby>期待<rt>きたい</rt></ruby>しています。SQL<ruby>出力<rt>しゅつりょく</rt></ruby>と<ruby>最終<rt>さいしゅう</rt></ruby><ruby>連携<rt>れんけい</rt></ruby><ruby>出力<rt>しゅつりょく</rt></ruby>の<ruby>段階<rt>だんかい</rt></ruby>を<ruby>区別<rt>くべつ</rt></ruby>し、<ruby>全部<rt>ぜんぶ</rt></ruby>を<ruby>一律<rt>いちりつ</rt></ruby><ruby>四桁<rt>よんけた</rt></ruby>に<ruby>直<rt>なお</rt></ruby>すのではなく、<ruby>段階<rt>だんかい</rt></ruby>ごとの<ruby>値<rt>あたい</rt></ruby>を<ruby>揃<rt>そろ</rt></ruby>えます。</p>
+<p><ruby>担当<rt>たんとう</rt></ruby>コードの<ruby>期待値<rt>きたいち</rt></ruby>は<ruby>更新済<rt>こうしんず</rt></ruby>みですがDBケースは<ruby>未実施<rt>みじっし</rt></ruby>で、<ruby>確認事項<rt>かくにんじこう</rt></ruby>は<ruby>確認中<rt>かくにんちゅう</rt></ruby>です。<ruby>伝票番号<rt>でんぴょうばんごう</rt></ruby>の<ruby>十桁<rt>じゅうけた</rt></ruby>と<ruby>上限循環<rt>じょうげんじゅんかん</rt></ruby>は<ruby>更新済<rt>こうしんず</rt></ruby>みでOK<ruby>記録<rt>きろく</rt></ruby>があります。これらを、すべて<ruby>未決<rt>みけつ</rt></ruby>とは<ruby>扱<rt>あつか</rt></ruby>いません。<ruby>残<rt>のこ</rt></ruby>る<ruby>旧記載<rt>きゅうきさい</rt></ruby>と、<ruby>衝突時<rt>しょうとつじ</rt></ruby>の<ruby>段階別期待値<rt>だんかいべつきたいち</rt></ruby>を<ruby>整<rt>ととの</rt></ruby>えます。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>设计与期望结果的一致性</h2>
+    <p>在现行回答反映版中，入库预定的SII检索为店铺、部门、纳品日3键，不使用供应商。不一致时不以前一日日期填补，而是保留在UNMATCHED中排除。用例步骤和期望结果已更新为该流程，但前提和期望的键仍为4个，并有OK记录。标题和确认方法中还有前日或WARN的旧记载，设计中也残留旧的补全文章。需按基准重新确认用例和证据。</p>
+<p>日程的SQL和映射为店铺代码4位，而店铺999的展开用例期望6位。要区分SQL输出和最终连接输出的阶段，不是一律改为4位，而是按阶段对齐数值。</p>
+<p>担当代码的期望值已更新，但DB用例未实施，确认事项仍为确认中。传票号10位和上限循环已更新并有OK记录。不能把这些都当作未决。要整理残留的旧记载和冲突时按阶段的期望值。</p>
+  </div>
+</section>
+<section id="p12">
+  <div class="page-head"><span class="page-no">12 / 12</span><span class="page-time">目安 1:00 ｜ 累計 15:00</span></div>
+  <div class="ja" lang="ja">
+    <h2>ご<ruby>確認<rt>かくにん</rt></ruby>いただきたい3<ruby>点<rt>てん</rt></ruby></h2>
+    <p>ご<ruby>確認<rt>かくにん</rt></ruby>いただきたい<ruby>点<rt>てん</rt></ruby>は<ruby>三<rt>さん</rt></ruby>つです。<ruby>一点目<rt>いってんめ</rt></ruby>は、<ruby>設計<rt>せっけい</rt></ruby>と<ruby>期待結果<rt>きたいけっか</rt></ruby>、<ruby>証拠<rt>しょうこ</rt></ruby>の<ruby>基準<rt>きじゅん</rt></ruby>を<ruby>統一<rt>とういつ</rt></ruby>することです。SIIの<ruby>三<rt>さん</rt></ruby>キー、<ruby>店舗<rt>てんぽ</rt></ruby>コードの<ruby>段階別桁数<rt>だんかいべつけたすう</rt></ruby>、<ruby>同一<rt>どういつ</rt></ruby>キーの<ruby>優先<rt>ゆうせん</rt></ruby>を<ruby>揃<rt>そろ</rt></ruby>え、<ruby>既存<rt>きそん</rt></ruby>OKもその<ruby>基準<rt>きじゅん</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>します。</p>
+<p><ruby>二点目<rt>にてんめ</rt></ruby>は、NG<ruby>一件<rt>いっけん</rt></ruby>と<ruby>無効二件<rt>むこうにけん</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>いです。<ruby>対象外<rt>たいしょうがい</rt></ruby>とするなら、<ruby>発生<rt>はっせい</rt></ruby>しない<ruby>根拠<rt>こんきょ</rt></ruby>と<ruby>承認<rt>しょうにん</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>します。<ruby>修正<rt>しゅうせい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>なら、<ruby>修正内容<rt>しゅうせいないよう</rt></ruby>と<ruby>再<rt>さい</rt></ruby>テスト<ruby>結果<rt>けっか</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>します。<ruby>票<rt>ひょう</rt></ruby>の<ruby>完了<rt>かんりょう</rt></ruby>だけで<ruby>修正完了<rt>しゅうせいかんりょう</rt></ruby>とはしません。</p>
+<p><ruby>三点目<rt>さんてんめ</rt></ruby>は、<ruby>残<rt>のこ</rt></ruby>る<ruby>六十八件<rt>ろくじゅうはちけん</rt></ruby>の<ruby>実施<rt>じっし</rt></ruby>または<ruby>移管<rt>いかん</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>です。<ruby>担当<rt>たんとう</rt></ruby>、<ruby>期限<rt>きげん</rt></ruby>、<ruby>完了条件<rt>かんりょうじょうけん</rt></ruby>、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>証拠<rt>しょうこ</rt></ruby>を<ruby>決<rt>き</rt></ruby>め、<ruby>最新結果<rt>さいしんけっか</rt></ruby>を<ruby>反映<rt>はんえい</rt></ruby>します。<ruby>期限<rt>きげん</rt></ruby>はまだ<ruby>決<rt>き</rt></ruby>まっていません。この<ruby>三点<rt>さんてん</rt></ruby>が<ruby>揃<rt>そろ</rt></ruby>うことで、<ruby>単体完了<rt>たんたいかんりょう</rt></ruby>の<ruby>判断<rt>はんだん</rt></ruby>につなげます。<ruby>以上<rt>いじょう</rt></ruby>です。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。</p>
+  </div>
+  <div class="zh" lang="zh-CN">
+    <h2>请确认的三点</h2>
+    <p>请确认三点。第一，统一设计、期望结果和证据的基准。对齐SII 3键、店铺代码按阶段的位数、同一键的优先，并按该基准确认既有OK。</p>
+<p>第二，NG 1件和无效2件的处理。若作为对象外，保留不发生的根据和批准。若需要修正，保留修正内容和再测试结果。不能仅凭票完成就视为修正完成。</p>
+<p>第三，剩余68件的实施或移交计划。决定担当、期限、完成条件、必要证据，并反映最新结果。期限尚未决定。这三点齐备后，才能进入单元测试完成的判断。以上，请多关照。</p>
+  </div>
+</section>
+  </main>
+</div>
+<footer>
+  <div class="box">
+    <p><strong>出典：</strong>単体テスト仕様書_生鮮発注勧告.xlsx（04_テストケース A5:U53／07_不具合管理 A4:L4／06_確認事項 A4:H5）、単体テスト仕様書_入荷予定(PC,CK込み) .xlsx（04_テストケース A5:U41）、単体テスト仕様書_発注スケジュール連携(Sinops) .xlsx（04_テストケース A5:U44）。12/1〜2の結果記録を含む添付版。</p>
+    <p><strong>設計比較：</strong>20261126-生鮮設計書訂正_設計回答（入荷予定 02_Layer①設計 G23・C51・C56／発注スケジュールS 02_PC・CK_SQL A4／05_項目マッピング(Layer①) K17）。</p>
+    <p><strong>更新ルール：</strong>テスト結果の更新版を受領するたびに、PPT・レビューボードHTML・本話術の数値、ページ、判定を同時に更新し、版と日付を上げます。数値の基準が変わった場合は、第3・4・10ページと数値メモを最優先で差し替えます。</p>
+    <p class="links"><strong>関連資料：</strong><a href="./Sinops生鮮単体_レビューボード_20261202_15分版.html">レビューボードHTML</a><a href="./Sinops生鮮単体_レビュー_20261202_15分版.pptx">PPT</a><a href="./Sinops生鮮単体_レビュー话术_20261202_15分版.md">話術（Markdown）</a></p>
+    <table>
+      <thead><tr><th>版</th><th>日付</th><th>主な更新</th></tr></thead>
+      <tbody>
+        <tr><td>初版</td><td>2026-12-02</td><td>126件・判定済み56件・消化率44.4%・合格率98.2%・不具合票登録率1.8%で作成。KK-01は票完了・修正と再テストは資料上未確認。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</footer>
+<script>
+(function(){
+  var body = document.body;
+  document.querySelectorAll('[data-mode]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var m = btn.getAttribute('data-mode');
+      body.classList.remove('mode-both','mode-ja','mode-cn');
+      body.classList.add('mode-' + m);
+      document.querySelectorAll('[data-mode]').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    });
+  });
+  document.querySelectorAll('[data-size]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var s = btn.getAttribute('data-size');
+      body.classList.remove('size-s','size-m','size-l');
+      body.classList.add('size-' + s);
+      document.querySelectorAll('[data-size]').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    });
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          links.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
+    secs.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
