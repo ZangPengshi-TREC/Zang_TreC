@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>外部連携テスト キックオフ｜2026-12-04</title>
+<style>
+  :root {
+    --navy: #1f4e79;
+    --teal: #2e75b6;
+    --green: #548235;
+    --orange: #c65911;
+    --red: #c00000;
+    --gray: #666;
+    --line: #d9e2ec;
+    --bg: #f7f9fc;
+    --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: #222;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; }
+  header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  header .meta { margin: 6px 0 0; font-size: 13px; opacity: .9; }
+  header .badge {
+    background: rgba(255,255,255,.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  header .badge strong { display: block; font-size: 28px; line-height: 1.1; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .l { font-size: 12px; color: var(--gray); }
+  .kpi .v { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .kpi .s { font-size: 12px; color: var(--gray); margin-top: 4px; }
+  .ok .v { color: var(--green); }
+  .warn .v { color: var(--orange); }
+  .bad .v { color: var(--red); }
+  .info .v { color: var(--teal); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--navy);
+    border-left: 4px solid var(--navy);
+    padding-left: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #eef3f9; color: var(--navy); font-weight: 700; }
+  .c { text-align: center; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .t-done { background: #e2efda; color: var(--green); }
+  .t-warn { background: #fde9d9; color: var(--orange); }
+  .t-todo { background: #f2f2f2; color: #555; }
+  .t-bad { background: #fce4ec; color: var(--red); }
+  .grid2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 12px; }
+  ul.tight { margin: 0; padding-left: 18px; }
+  ul.tight li { margin: 4px 0; font-size: 13px; }
+  .foot { margin-top: 8px; font-size: 12px; color: var(--gray); }
+  code { font-size: 12px; background: #f0f4f8; padding: 1px 4px; border-radius: 3px; }
+  @media (max-width: 900px) {
+    .kpis, .grid2 { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>外部連携テスト（1→1）キックオフ</h1>
+      <p class="meta">MD基幹統合PJ ｜ 構成図①〜⑦ ｜ 正本：外部連携テスト_1to1経路テスト一覧.xlsx ｜ 2026/12/04</p>
+    </div>
+    <div class="badge">
+      <span style="font-size:12px;opacity:.85">TC合計</span>
+      <strong>68件</strong>
+      <span style="font-size:12px">消化率 0%</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi ok"><div class="l">用例</div><div class="v">準備済</div><div class="s">1→1＝起点1→終点1。区間確認あり</div></div>
+    <div class="kpi warn"><div class="l">実施</div><div class="v">未着手</div><div class="s">OK0 / NG0 / 未実施68</div></div>
+    <div class="kpi bad"><div class="l">前提ブロッカー</div><div class="v">要解消</div><div class="s">L①・西友GCS STG／SFTP等</div></div>
+    <div class="kpi info"><div class="l">次工程</div><div class="v">SIT前</div><div class="s">1→1がOKになったIFからE2Eへ</div></div>
+  </div>
+
+  <section>
+    <h2>いま一言</h2>
+    <p style="margin:0;font-size:15px;">
+      外部連携テストの用例はそろっています。やり方は、SITの前に IF ごとに
+      <strong>起点1システム → 終点1システム</strong>の経路を、経由も含めて1本ずつ確認します。
+      いま68件すべて未実施です。全TCの前提として、外部IF処理と西友連携用GCSの検証環境、Sinops／Store Manager の接続情報が残っています。
+    </p>
+  </section>
+
+  <section>
+    <h2>構成図①〜⑦とTCの対応</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>構成図</th><th>連携名</th><th>主な方向</th><th class="c">TC数</th><th>代表TC／IF</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>①</td><td>自動補充マスタ</td><td>CoreSaver／集計 → Sinops／DWH</td>
+          <td class="c">15</td>
+          <td>TC-001〜015（Sinops-26, 01〜05）</td>
+        </tr>
+        <tr>
+          <td>②</td><td>自動補充実績</td><td>集計SV → Sinops</td>
+          <td class="c">7</td>
+          <td>TC-016〜022（Sinops-06〜12）</td>
+        </tr>
+        <tr>
+          <td>③</td><td>発注勧告</td><td>Sinops → 自動発注／ORDERSV</td>
+          <td class="c">2</td>
+          <td>TC-032〜033（Sinops-24／25）</td>
+        </tr>
+        <tr>
+          <td>④</td><td>棚割マスタ</td><td>集計SV6 → Store Manager GX</td>
+          <td class="c">8</td>
+          <td>TC-043〜050（SM-01〜08）</td>
+        </tr>
+        <tr>
+          <td>⑤</td><td>棚割データ</td><td>SM ⇔ 商談／Sinops</td>
+          <td class="c">14</td>
+          <td>TC-025〜026, 057〜068（Sinops-14, SM-15〜26）</td>
+        </tr>
+        <tr>
+          <td>⑥</td><td>生鮮発注</td><td>生鮮統合／CK ⇔ Sinops</td>
+          <td class="c">5</td>
+          <td>TC-038〜042（Sinops-24S／25S／12S／11S／13S）</td>
+        </tr>
+        <tr>
+          <td>⑦</td><td>棚割POS実績</td><td>集計SV3 → Store Manager GX</td>
+          <td class="c">6</td>
+          <td>TC-051〜056（SM-09〜14）</td>
+        </tr>
+        <tr>
+          <td>—</td><td>BO（構成図外）</td><td>集計SV6 → 国内流通／DWH</td>
+          <td class="c">4</td>
+          <td>TC-034〜037（BO-33／34）</td>
+        </tr>
+        <tr>
+          <td>—</td><td>内部／補助</td><td>Sinops-15 ほか</td>
+          <td class="c">7</td>
+          <td>TC-027〜031 など</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="foot">業務区分の集計：共通1／店舗発注32／BO4／生鮮発注5／棚割26 ＝ 合計68。</p>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>進め方（正本どおり）</h2>
+      <ul class="tight">
+        <li><strong>①</strong> 07_要確認事項の経路・環境を閉じる</li>
+        <li><strong>②</strong> 05で×／△の準備時期を決め、02に実施予定日を入れる</li>
+        <li><strong>③</strong> 起点で件数・キーを控える → 04の区間順に確認 → 起点⇔終点を突合</li>
+        <li><strong>④</strong> 02に OK／NG／保留／対象外を入れる</li>
+        <li><strong>⑤</strong> OKになったIFから 06のSIT（E2E）へ進む</li>
+      </ul>
+      <p class="foot">区間の確認：ファイル・件数・処理終了・主要キー。必要なら0件・再実行・未着も見る。</p>
+    </section>
+    <section>
+      <h2>今週の焦点</h2>
+      <ul class="tight">
+        <li><strong>P1</strong> 外部IF処理(L①)／西友連携用GCSの検証環境立上げ</li>
+        <li><strong>P2</strong> Sinops・Store Manager の接続情報入手</li>
+        <li><strong>P3</strong> 先行可能なTC（環境○〜△）から日程を切る</li>
+        <li><strong>P4</strong> 07の未対応（経路不一致）を担当へ返す</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>環境の壁（実施を止めるもの）</h2>
+    <table>
+      <thead>
+        <tr><th>システム</th><th class="c">準備</th><th>影響</th><th>メモ</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>外部IF処理(L①)</td>
+          <td class="c"><span class="tag t-warn">△</span></td>
+          <td>ほぼ全TC</td>
+          <td>STG立上げ待ち。全TCの前提</td>
+        </tr>
+        <tr>
+          <td>西友連携用GCS</td>
+          <td class="c"><span class="tag t-warn">△</span></td>
+          <td>ほぼ全TC</td>
+          <td>バケットはあるが検証環境待ち</td>
+        </tr>
+        <tr>
+          <td>Sinops</td>
+          <td class="c"><span class="tag t-warn">△</span></td>
+          <td>終点／起点の多数</td>
+          <td>SFTP接続情報未入手</td>
+        </tr>
+        <tr>
+          <td>Store Manager GX</td>
+          <td class="c"><span class="tag t-warn">△</span></td>
+          <td>④⑤⑦</td>
+          <td>リモート接続・アクセス申請が必要</td>
+        </tr>
+        <tr>
+          <td>CoreSaver</td>
+          <td class="c"><span class="tag t-bad">×</span></td>
+          <td>TC-023 ほか</td>
+          <td>STG1面・夜間リセット。別面の新設は非現実的</td>
+        </tr>
+        <tr>
+          <td>生鮮発注統合／CK</td>
+          <td class="c"><span class="tag t-bad">×</span></td>
+          <td>⑥（TC-038〜042）</td>
+          <td>DEV・STGなし。必要時期は2027/1頃の記載</td>
+        </tr>
+        <tr>
+          <td>商談SV／集計SV7／ORDERSV</td>
+          <td class="c"><span class="tag t-bad">×</span></td>
+          <td>棚割戻り・発注勧告着地</td>
+          <td>DEV・STGなし</td>
+        </tr>
+        <tr>
+          <td>DSS／Datalake／西友DWH</td>
+          <td class="c"><span class="tag t-done">○</span></td>
+          <td>—</td>
+          <td>STGあり</td>
+        </tr>
+        <tr>
+          <td>自動発注／自動発注GCS</td>
+          <td class="c"><span class="tag t-done">○</span></td>
+          <td>—</td>
+          <td>STGあり</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>開始前に閉じたい確認（07から抜粋）</h2>
+    <table>
+      <thead>
+        <tr><th>No</th><th>対象</th><th>内容</th><th>影響</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>15</td><td>L①／西友GCS</td><td>検証環境立上げ</td><td>全TC</td></tr>
+        <tr><td>16</td><td>Sinops／SM</td><td>SFTP・リモート接続</td><td>約51件</td></tr>
+        <tr><td>1</td><td>Sinops-10</td><td>在庫修正の起点が未定</td><td>TC-020</td></tr>
+        <tr><td>2</td><td>Sinops-15</td><td>最終終点と連携方式が不明</td><td>TC-027〜031</td></tr>
+        <tr><td>5</td><td>24S／25S</td><td>Layer台帳とIF一覧の不一致</td><td>TC-038／039</td></tr>
+        <tr><td>9／10</td><td>棚割</td><td>SIT資料と構成図／IF本数の差</td><td>TC-043〜068</td></tr>
+        <tr><td>19</td><td>国内流通</td><td>連携先未定</td><td>TC-034〜037</td></tr>
+      </tbody>
+    </table>
+    <p class="foot">正本の詳細・区間手順は <code>外部連携テスト_1to1経路テスト一覧.xlsx</code> の 02／04／05／07 を使う。</p>
+  </section>
+</div>
+</body>
+</html>
