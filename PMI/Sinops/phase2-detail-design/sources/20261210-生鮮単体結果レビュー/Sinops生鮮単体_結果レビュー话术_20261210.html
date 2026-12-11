@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sinops生鲜｜单体测试结果报告会 话术（中日双语・约20分）2026-12-10</title>
+<style>
+  :root {
+    --navy: #1f4e79; --teal: #2e75b6; --green: #548235; --orange: #c65911;
+    --gray: #666; --line: #d9e2ec; --bg: #f7f9fc; --card: #fff; --zh: #1a3a5c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg); color: #222; font-size: 15px;
+  }
+  ruby { ruby-align: center; }
+  rt { font-size: 0.42em; color: #888; font-weight: 400; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 24px 56px; }
+  header {
+    background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 14px;
+  }
+  header h1 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.45; }
+  header .meta { margin: 8px 0 0; font-size: 13px; opacity: .92; line-height: 1.65; }
+  .timing {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    margin-bottom: 14px;
+  }
+  .timing div {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px; font-size: 12px; line-height: 1.45;
+  }
+  .timing strong { display: block; font-size: 17px; color: var(--navy); }
+  .note {
+    background: #eef3f9; border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+    font-size: 13px; line-height: 1.7; color: #444;
+  }
+  .note ul { margin: 6px 0 0; padding-left: 18px; }
+  section {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 14px;
+  }
+  section h2 {
+    margin: 0 0 12px; font-size: 15px; color: var(--navy);
+    border-left: 4px solid var(--navy); padding-left: 8px;
+  }
+  section h3 {
+    margin: 16px 0 8px; font-size: 14px; color: var(--teal);
+    clear: both;
+  }
+  .pair {
+    margin: 0 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+  .line + .line { border-top: 1px solid var(--line); }
+  .tag {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100%; padding: 10px 0;
+    font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  }
+  .line.zh .tag { background: #e8f0fa; color: var(--zh); }
+  .line.ja .tag { background: #eef6ea; color: var(--green); }
+  .line p { margin: 0; padding: 10px 12px; }
+  .line.zh p {
+    color: var(--zh); font-weight: 500;
+    line-height: 1.75; font-size: 14px; background: #f7faff;
+  }
+  .line.ja p {
+    line-height: 2; font-size: 15.5px; background: #fafbfd;
+  }
+  .min { float: right; font-size: 12px; color: var(--gray); font-weight: 400; }
+  .cue {
+    display: inline-block; background: #fde9d9; color: var(--orange);
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    margin: 0 6px 8px 0;
+  }
+  .sheet {
+    display: inline-block; background: #e2efda; color: var(--green);
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    border-bottom: 1px solid var(--line); padding: 8px;
+    text-align: left; vertical-align: top; line-height: 1.7;
+  }
+  th { background: #eef3f9; color: var(--navy); }
+  td .zh-inline { color: var(--zh); font-size: 12.5px; margin-bottom: 4px; }
+  td .ja-inline { line-height: 1.9; }
+  .foot { font-size: 12px; color: var(--gray); text-align: center; margin-top: 8px; }
+  @media (max-width: 900px) { .timing { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>生鲜 Sinops　单体测试结果报告会　话术（中日双语・约20分）</h1>
+    <p class="meta">
+      2026-12-10　｜　每条＝中文行＋日语行　｜　只念「日」　｜　开场收尾用敬语　｜　说明用です・ます　｜　不用「ご確認」
+    </p>
+  </header>
+
+  <div class="timing">
+    <div><strong>2分</strong>开场・议程</div>
+    <div><strong>4分</strong>整体数字・口径・不具合</div>
+    <div><strong>4分</strong>四IF覆盖内容</div>
+    <div><strong>9分</strong>スケジュールExcel</div>
+    <div><strong>1分</strong>收尾（提问另计）</div>
+  </div>
+
+  <div class="note">
+    <strong>照读注意</strong>
+    <ul>
+      <li>只念「日」。语速偏慢，「（画面）」处停几秒，合计约 20 分</li>
+      <li>别自己压缩。提前结束就念「时间不够时补」</li>
+      <li>超时就砍勧告两段；スケジュール的 PC・CK、Layer③、サマリ必须念完</li>
+    </ul>
+  </div>
+
+  <!-- ========== 1 ========== -->
+  <section>
+    <h2>1. 开场・议程 <span class="min">约2分</span></h2>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>谢谢大家抽时间。今天汇报生鲜发注 Sinops 的单体测试结果。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>皆様、お<ruby>忙<rt>いそが</rt></ruby>しいところお<ruby>時間<rt>じかん</rt></ruby>をいただき、<ruby>誠<rt>まこと</rt></ruby>にありがとうございます。<ruby>本日<rt>ほんじつ</rt></ruby>は、<ruby>生鮮発注<rt>せいせんはっちゅう</rt></ruby>Sinops の<ruby>単体<rt>たんたい</rt></ruby>テスト<ruby>結果<rt>けっか</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>大概 20 分钟。先讲件数和消化率、合格率，再把四个接口各自测了什么过一遍，最后打开発注スケジュール规格书细讲。请多关照。</p></div>
+      <div class="line ja"><span class="tag">日</span><p><ruby>時間<rt>じかん</rt></ruby>は<ruby>約<rt>やく</rt></ruby>20<ruby>分<rt>ふん</rt></ruby>です。<ruby>先<rt>さき</rt></ruby>に<ruby>件数<rt>けんすう</rt></ruby>と、<ruby>消化率<rt>しょうかりつ</rt></ruby>・<ruby>合格率<rt>ごうかくりつ</rt></ruby>を話します。そのあと、<ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>の<ruby>当日<rt>とうじつ</rt></ruby>と<ruby>翌日以降<rt>よくじついこう</rt></ruby>、<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>、<ruby>発注<rt>はっちゅう</rt></ruby>スケジュールの4つについて、<ruby>何<rt>なに</rt></ruby>をテストしたかを短くまとめます。さいごに、<ruby>発注<rt>はっちゅう</rt></ruby>スケジュールの仕様書を画面で開いて、<ruby>中身<rt>なかみ</rt></ruby>を見ます。よろしくお願いいたします。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== 2 ========== -->
+  <section>
+    <h2>2. 整体数字・口径・不具合 <span class="min">约4分</span></h2>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>用例一共 258 件，OK 258，NG 0。Layer③ 这次也算进去了。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>ケースは全部で258件です。OKが258件、NGは0件です。Layer③も今回の数字に入れています。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>消化率、合格率的分母，是全件去掉对象外和无效。这次规格书里对象外、无效、保留都是 0，所以分母就是 258。两个率都是 100%。</p></div>
+      <div class="line ja"><span class="tag">日</span><p><ruby>消化率<rt>しょうかりつ</rt></ruby>・<ruby>合格率<rt>ごうかくりつ</rt></ruby>の分母は、<ruby>全件<rt>ぜんけん</rt></ruby>から対象外と無効を除いた数です。今回の仕様書では、対象外も無効も保留も0件なので、分母は258件のままです。OK258・NG0なので、どちらも100％です。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>接口拆开看：発注勧告（当日）82 件、発注勧告（翌日及以后）82 件、入荷予定（含 PC・CK）47 件、発注スケジュール 47 件，都是全 OK，没有 NG。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>内訳です。<ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>（<ruby>当日<rt>とうじつ</rt></ruby>）が82件、<ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>（<ruby>翌日以降<rt>よくじついこう</rt></ruby>）が82件、<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>（PC・CK含む）が47件、<ruby>発注<rt>はっちゅう</rt></ruby>スケジュールが47件です。どれも全部OKで、NGはありません。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>补充两点：発注勧告按当日、翌日及以后两本规格书分别报；Layer③ 也进这次数字。对象外、无效、保留在结果列里都是 0。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>補足です。<ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>は、当日と翌日以降で仕様書を分けてご報告します。Layer③も今回の数字に入れています。対象外・無効・保留は、結果列では0件です。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>缺陷票 2 张，都在入荷。一张是非 PC・CK 同一键数量没合上，重大；一张是空白传票号变成下划线，一般。12/1 解决、12/2 关完，还剩 0，收敛 100%。</p></div>
+      <div class="line ja"><span class="tag">日</span><p><ruby>不具合<rt>ふぐあい</rt></ruby>は2件で、どちらも<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>です。1件は、非PC・CKで同一キーの数量が合算されていなかったものです。重要度は重大です。もう1件は、空白の伝票番号がアンダーバーで出ていたものです。重要度は一般です。12月1日に解決、12月2日にクローズしています。<ruby>残存<rt>ざんぞん</rt></ruby>は0件、<ruby>収束率<rt>しゅうそくりつ</rt></ruby>は100％です。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== 3 ========== -->
+  <section>
+    <h2>3. 四IF覆盖内容 <span class="min">约4分</span></h2>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>数字讲完了，接着说各接口大概测了什么。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>数字のあとに、各IFで何を見たかだけ触れておきます。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>発注勧告（当日）82 件。完了文件到了才开跑、当日只收一本、店・JAN・仕入先转换、数量原样进发注 DB。同键更新、连不上就停、不往店头发注吐。Layer③ 这边抽出、完了印顺序、再跑、作业夹、备份也都 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p><ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>（<ruby>当日<rt>とうじつ</rt></ruby>）は82件です。<ruby>完了<rt>かんりょう</rt></ruby>ファイルが来てから動くこと、当日は1本だけ採用すること、店舗・JAN・仕入先の変換、数量はそのまま発注DBへ書くこと、を見ています。同じキーなら更新、接続に失敗したら止める、店頭発注側には出さない、も入れています。Layer③は、抽出や完了印の順序、再実行、作業フォルダ、バックアップまでOKです。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>発注勧告（翌日及以后）也是 82 件。骨架跟当日差不多，另外看了翌日以后数据怎么取、怎么放 GCS，0 件和最大件数，gz 没完就不放 END，还有再跑。全 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p><ruby>発注勧告<rt>はっちゅうかんこく</rt></ruby>（<ruby>翌日以降<rt>よくじついこう</rt></ruby>）も82件です。骨格は当日と同じで、翌日以降データの取得とGCSへの置き方、0件と最大件数、gzが終わる前にENDを置かないこと、再実行、を足して見ています。こちらも全部OKです。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>入荷予定（含 PC・CK）47 件。PC・CK 和通常并成一个文件、传票号 10 位循环、仕入先对不上的行丢掉、同键数量合算。前面那 2 张缺陷就出在这里，修完关掉了。Layer③ 的 END、取込、リラン、备份也 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p><ruby>入荷予定<rt>にゅうかよてい</rt></ruby>（PC・CK含む）は47件です。PC・CKと通常を1ファイルにまとめる、伝票番号は10桁で回す、仕入先が合わない行は落とす、同一キーの数量は合算する、ここが中心です。さっきの不具合2件もここで出て、直してクローズしています。Layer③のEND検知・取込・リラン・バックアップもOKです。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>発注スケジュール 47 件。通常侧：上游完了検知、阶层展开、22 日、仕入先休日。PC・CK：按纳品日只取「当天前 7 天～后 28 天」这 36 天（36 日窗）、理想 LT、店 999 展开、合并时 PC・CK 优先。Layer③ 取込和单独再跑也算进去了，全 OK。细节打开规格书再说。</p></div>
+      <div class="line ja"><span class="tag">日</span><p><ruby>発注<rt>はっちゅう</rt></ruby>スケジュールは47件です。<ruby>通常側<rt>つうじょうがわ</rt></ruby>は、上流の完了検知、階層展開、22日展開、仕入先休日の除外です。PC・CKは、<ruby>納品日<rt>のうひんび</rt></ruby>が「<ruby>当日<rt>とうじつ</rt></ruby>の7<ruby>日前<rt>にちまえ</rt></ruby>から28<ruby>日先<rt>にちさき</rt></ruby>まで」の36<ruby>日分<rt>にちぶん</rt></ruby>だけ取る、いわゆる36<ruby>日窓<rt>にちまど</rt></ruby>、それから理想リードタイム、店舗999の展開、統合するときPC・CKを優先する、ここを見ています。Layer③の取込と単独リランも含めて全部OKです。細かいところは、このあと仕様書で話します。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== 4 ========== -->
+  <section>
+    <h2>4. Excel：発注スケジュール連携 <span class="min">约9分・可少量口语</span></h2>
+    <p><span class="cue">操作</span> 打开规格书再念。这段可以用「ですね／ここですね／ざっと」，仍用です・ます。</p>
+
+    <h3><span class="sheet">00</span>表紙 <span class="min">約1分</span></h3>
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）打开规格书。这是発注スケジュール联动的单体规格书，名字是「発注スケジュール連携（Sinops-R6）」。两条线：通常从基干进 GCS，PC・CK 从生鲜发注 DB 进 GCS。设计 Ver1.6，PC・CK 算法以 PC・CK_SQL 为准。Layer① 和③都做了。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）仕様書を開きます。<ruby>発注<rt>はっちゅう</rt></ruby>スケジュール連携の単体テスト仕様書です。名前は「発注スケジュール連携（Sinops-R6）」ですね。通常は基幹からGCS、PC・CKは生鮮発注DBからGCS、という二本立てです。設計はVer1.6で、PC・CKの計算はPC・CK_SQLを正本にしています。Layer①とLayer③の両方です。</p></div>
+    </div>
+
+    <h3><span class="sheet">02</span>観点表 <span class="min">約1分</span></h3>
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）「02_テスト観点表」。発注スケジュール一共 47 件，Layer① 35 件、Layer③ 12 件。上面是上游 END、通常抽出、阶层、22 日、休日，再下来 PC・CK、合并、ZIP、END；Layer③ 是取込、单独リラン、作业夹、备份。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）「02_テスト観点表」です。<ruby>発注<rt>はっちゅう</rt></ruby>スケジュールは合計47件で、Layer①が35件、Layer③が12件です。ざっと上から、上流のEND、通常の抽出・階層・22日・休日、それからPC・CK、統合、ZIP、END。Layer③は取込、単独リラン、作業フォルダ、バックアップ、という並びです。</p></div>
+    </div>
+
+    <h3><span class="sheet">04</span>テストケース <span class="min">約5.5分</span></h3>
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）「04_テストケース」。右边是结果和备注，结果全是 OK。从上往下扫。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）「04_テストケース」です。右に結果と備考があります。結果は全部OKです。上からいきます。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）先看通常。上游：有 END 再取，还没到就等，缺了或超时就停并通知。OK。通常スケジュール抽出：不按仕入先筛，只取西友店；0 件也不炸。也 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）まず通常側です。上流は、ENDを見てから取る、まだなら待つ、欠落やタイムアウトなら止めて通知する、という動きです。ここはOKです。通常スケジュールの抽出は、仕入先では絞らず西友店舗だけ。0件でも異常終了しない。こちらもOKです。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）阶层：6〜11 展开、按优先去重、部门不一致取最频、0 件也出空文件和 ZIP・END、不用通知。发注日・纳品日 22 天，当天和＋21 进、＋22 不要。仕入先休日丢掉。到通常文本，全 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）階層展開です。6から11の展開、優先順位で一意にする、部門が違うときは最頻値、0件でも空ファイルとZIP・ENDは出す、通知は不要。発注日・納品日は22日分で、当日と＋21は入れて＋22は外す。仕入先休日は落とす。通常テキストまで、全部OKです。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）PC・CK，重点。生鲜生产计划スケジュール能不能按条件取到。店码边界：999、1501 要，1500 不要。再讲纳品日的 36 日窗：只抽纳品日落在「当天往前 7 天～往后 28 天」的数据，含当天一共 36 天；再早一天、再晚一天都不要。边界数据也 OK。抽出失败就不只丢通常，整条停掉，半截文件不放。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）ここからPC・CKです。このIFのポイントなので、少し丁寧にいきます。生鮮の生産計画スケジュールから条件どおり取れるか。店舗コードの境界も見ています。999や1501は対象、1500は対象外、という感じです。つづいて、<ruby>納品日<rt>のうひんび</rt></ruby>の36<ruby>日窓<rt>にちまど</rt></ruby>です。<ruby>納品日<rt>のうひんび</rt></ruby>が「<ruby>当日<rt>とうじつ</rt></ruby>の7<ruby>日前<rt>にちまえ</rt></ruby>から28<ruby>日先<rt>にちさき</rt></ruby>まで」に入るものだけ取ります。当日を入れて36日分です。その1日前、その1日先は出しません。境界データでもOKです。抽出に失敗したら通常だけ送らず、全体を止めます。半端なファイルは出さない、という確認です。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）理想 LT：锁时间早于 2:30 就＋1，2:30 以后不动。Bin 全是 0 才留，旁边有非 0 就把 0 丢掉。店 999 铺到西友全店；个店同键有就跟个店，没有用 999 补。跟通常并成一份：一边或两边 0 件也出空文件；键不同并排，键相同 PC・CK 盖过去。到这全 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）理想リードタイムです。ロック時刻が2時30分より前なら＋1、2時30分以降はそのまま。この境い目もOKです。Binが0の行は、ほかに0以外があるとき落とします。店舗999は西友全店に展開します。個店に同じキーがある曜日は個店優先、ない曜日は999で埋める。通常分との統合は1本にまとめます。片側や両方が0件でも空ファイルで続ける。キーが違えば並存、同じならPC・CKで上書き。ここまで全部OKです。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）ZIP、同名 END、件数日志、正常结束，OK。Layer③：开事务、从 GCS 拿下来解压、按项目检查、提交、放到 Sinops、正常结束、异常时变量、单独リラン、作业夹删掉、备份。也都 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）ZIP、同名のEND、件数ログ、正常終了、ここもOKです。Layer③は、トランザクション開始、GCSから取って解凍、項目の受領検査、コミット、Sinopsへの配置、正常終了、異常時の変数、単独リラン、作業フォルダの削除、バックアップです。こちらも全部OKです。</p></div>
+    </div>
+
+    <h3><span class="sheet">08／07</span>サマリ・不具合 <span class="min">約1.5分</span></h3>
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>（画面）「08_実施結果サマリ」：発注スケジュール 47 件、OK 47 件、保留 0、NG 0、无效 0，两个率都是 100%。「07_不具合管理」是空的。这份规格书没有未关缺陷。入荷予定那 2 张在另外的バグ一覧里。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>（画面）さいごにサマリです。「08_実施結果サマリ」。<ruby>発注<rt>はっちゅう</rt></ruby>スケジュールは47件、OK47件、保留0、NG0、無効0です。消化率も合格率も100％です。「07_不具合管理」は空です。この仕様書単体では、未解決の不具合はありません。<ruby>入荷予定<rt>にゅうかよてい</rt></ruby>の2件は、別のバグ一覧で見ています。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== 5 ========== -->
+  <section>
+    <h2>5. 收尾 <span class="min">约1〜2分</span></h2>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>以上是生鲜 Sinops 单体结果。分母 258，消化率、合格率 100%。对象外、无效、NG 都是 0。缺陷 2 件已关。スケジュール按规格书，L①・L③ 全 OK。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>以上が、<ruby>生鮮<rt>せいせん</rt></ruby>Sinops 単体テスト結果のご報告です。分母258件で、消化率・合格率は100％です。対象外・無効・NGは0件です。不具合2件はクローズ済みです。発注スケジュールは、仕様書どおり Layer①・Layer③とも全部OKです。</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>证迹在别的 Excel，需要的话拿出来。有问题请讲。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>証跡は別のExcelにあります。必要でしたらお示しします。ご質問がありましたら、お願いいたします。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>时间不够时补（证迹・约2〜3分）</h2>
+    <div class="pair">
+      <div class="line zh"><span class="tag">中</span><p>补一眼证迹。発注スケジュール实施日 11/27，GCP 开发环境、Cloud Run 作业。各用例有日志，比如纳品日 36 日窗、理想 LT、阶层展开。要看哪条可以说。</p></div>
+      <div class="line ja"><span class="tag">日</span><p>時間が余ったら、証跡Excelも見ます。発注スケジュールの実施日は11月27日です。GCPの開発環境で、Cloud Runのジョブとして動かしています。ケースごとにログが残っています。納品日の36日窓や理想リードタイム、階層展開などです。特定のケースが必要でしたら、出します。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>被问到时（短答）</h2>
+    <table>
+      <thead>
+        <tr><th style="width:22%">问</th><th>对照答</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>対象外・無効は？</td>
+          <td>
+            <div class="zh-inline">中：结果列里对象外、无效、保留都是 0。做了的都 OK，Layer③ 也算了。</div>
+            <div class="ja-inline">日：結果列では、対象外・無効・保留は0件です。実施した分は全部OKです。Layer③も入れています。</div>
+          </td>
+        </tr>
+        <tr>
+          <td>なぜPC・CKを厚く</td>
+          <td>
+            <div class="zh-inline">中：纳品日只取当天前 7～后 28 这 36 天、理想 LT、店 999、合并优先，就是这个 IF 难的地方。</div>
+            <div class="ja-inline">日：納品日を当日の7日前〜28日先の36日だけ取るところ、理想リードタイム、店舗999の展開、統合時の優先が、このIFで一番効くところだからです。</div>
+          </td>
+        </tr>
+        <tr>
+          <td>不具合2件の内容</td>
+          <td>
+            <div class="zh-inline">中：都在入荷。同键数量没合、空白传票号变下划线。修完关了。</div>
+            <div class="ja-inline">日：どちらも入荷予定です。同一キーの数量未合算と、空白伝票番号のアンダーバー出力です。直してクローズ済みです。</div>
+          </td>
+        </tr>
+        <tr>
+          <td>当日と翌日以降</td>
+          <td>
+            <div class="zh-inline">中：発注勧告按当日、翌日及以后两本规格书报，各 82 件，都全 OK。</div>
+            <div class="ja-inline">日：発注勧告は当日と翌日以降で仕様書を分けています。発注勧告（当日）82件、発注勧告（翌日以降）82件、どちらも全部OKです。</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="foot">中日双语　只念「日」　约20分　｜　Sinops生鮮単体_結果レビュー话术_20261210.html</p>
+</div>
+</body>
+</html>

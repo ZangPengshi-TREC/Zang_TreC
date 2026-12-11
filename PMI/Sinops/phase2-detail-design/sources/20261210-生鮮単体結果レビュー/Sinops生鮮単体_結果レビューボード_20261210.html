@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sinops生鮮｜単体テスト結果レビュー 2026-12-10</title>
+<style>
+  :root {
+    --navy: #1f4e79; --teal: #2e75b6; --green: #548235; --orange: #c65911;
+    --gray: #666; --line: #d9e2ec; --bg: #f7f9fc; --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg); color: #222; line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 24px 36px; }
+  header {
+    background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 18px 22px; display: flex; justify-content: space-between;
+    align-items: flex-end; gap: 16px;
+  }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  header .meta { margin: 6px 0 0; font-size: 13px; opacity: .9; }
+  header .badge {
+    background: rgba(255,255,255,.15); border-radius: 8px;
+    padding: 10px 14px; text-align: right; white-space: nowrap;
+  }
+  header .badge strong { display: block; font-size: 28px; line-height: 1.1; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi .l { font-size: 12px; color: var(--gray); }
+  .kpi .v { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .kpi .s { font-size: 12px; color: var(--gray); margin-top: 4px; }
+  .ok .v { color: var(--green); }
+  .info .v { color: var(--teal); }
+  section {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  section h2 {
+    margin: 0 0 10px; font-size: 15px; color: var(--navy);
+    border-left: 4px solid var(--navy); padding-left: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    border-bottom: 1px solid var(--line); padding: 7px 8px;
+    text-align: left; vertical-align: top;
+  }
+  th { background: #eef3f9; color: var(--navy); font-weight: 700; }
+  .c { text-align: center; }
+  .grid2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 12px; }
+  ul.tight { margin: 0; padding-left: 18px; }
+  ul.tight li { margin: 4px 0; font-size: 13px; }
+  .foot { margin-top: 8px; font-size: 12px; color: var(--gray); }
+  @media (max-width: 900px) {
+    .kpis, .grid2 { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sinops（生鮮発注）単体テスト　結果レビュー</h1>
+      <p class="meta">出典：06.単体テスト（2026-12-10）｜対象：発注勧告（当日）・発注勧告（翌日以降）・入荷予定・発注スケジュール｜Layer③含む｜後続結合は本資料外</p>
+    </div>
+    <div class="badge">
+      <span style="font-size:12px;opacity:.85">消化率</span>
+      <strong>100%</strong>
+      <span style="font-size:12px">合格率 100%</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi info"><div class="l">ケース</div><div class="v">258件</div><div class="s">分母＝全件（対象外・無効 0）</div></div>
+    <div class="kpi ok"><div class="l">消化率</div><div class="v">100%</div><div class="s">(OK+NG)／分母　NGは0</div></div>
+    <div class="kpi ok"><div class="l">合格率</div><div class="v">100%</div><div class="s">OK／分母</div></div>
+    <div class="kpi ok"><div class="l">不具合</div><div class="v">2件・クローズ済</div><div class="s">入荷予定　収束率100％</div></div>
+  </div>
+
+  <section>
+    <h2>いま一言</h2>
+    <p style="margin:0;font-size:15px;">
+      単体の消化率・合格率はいずれも100％です（分母258、NG0）。
+      今回の仕様書結果列に「保留／対象外／無効」は残っていません。Layer③も含めて実施済みです。
+      発注勧告は<strong>当日</strong>と<strong>翌日以降</strong>の2本に分けて報告します。
+      不具合は入荷予定の2件（同一キー数量の未集計／空白伝票Noの「_」出力）で、いずれもクローズ済みです。
+      数字のあと、4IFの観点を短くまとめ、続けて<strong>発注スケジュール連携</strong>の仕様書を画面共有して深掘りします。
+    </p>
+  </section>
+
+  <section>
+    <h2>IF別結果</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>インターフェース</th><th class="c">件数</th><th class="c">OK</th><th class="c">NG</th><th class="c">対象外</th><th class="c">無効</th>
+          <th class="c">分母</th><th class="c">消化率</th><th class="c">合格率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>発注勧告（当日）</td>
+          <td class="c">82</td><td class="c">82</td><td class="c">0</td><td class="c">0</td><td class="c">0</td>
+          <td class="c">82</td><td class="c">100%</td><td class="c">100%</td>
+        </tr>
+        <tr>
+          <td>発注勧告（翌日以降）</td>
+          <td class="c">82</td><td class="c">82</td><td class="c">0</td><td class="c">0</td><td class="c">0</td>
+          <td class="c">82</td><td class="c">100%</td><td class="c">100%</td>
+        </tr>
+        <tr>
+          <td>入荷予定（PC・CK含む）</td>
+          <td class="c">47</td><td class="c">47</td><td class="c">0</td><td class="c">0</td><td class="c">0</td>
+          <td class="c">47</td><td class="c">100%</td><td class="c">100%</td>
+        </tr>
+        <tr>
+          <td>発注スケジュール</td>
+          <td class="c">47</td><td class="c">47</td><td class="c">0</td><td class="c">0</td><td class="c">0</td>
+          <td class="c">47</td><td class="c">100%</td><td class="c">100%</td>
+        </tr>
+        <tr style="font-weight:700;background:#f7fafc;">
+          <td>合計</td>
+          <td class="c">258</td><td class="c">258</td><td class="c">0</td><td class="c">0</td><td class="c">0</td>
+          <td class="c">258</td><td class="c">100%</td><td class="c">100%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="foot">分母＝全件−対象外−無効。今回は対象外・無効が0のため分母＝全件。Layer③を含む。後続の結合結果は含みません。</p>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>主なテストポイント（全体）</h2>
+      <ul class="tight">
+        <li>発注勧告（当日）：完了ファイル検知、当日分1本の採用、店・商品・仕入先の変換、数量は換算なし、発注DBへ書込</li>
+        <li>発注勧告（翌日以降）：翌日以降分の取得・配置、0件／最大件数、再実行、配置順序（END厳禁）</li>
+        <li>入荷予定：PC・CK分と通常分の合成、伝票番号10桁、同一キー数量合算、仕入先不一致行の除外</li>
+        <li>発注スケジュール：納品36日窓、理想リードタイム、店舗999の西友店舗展開、同一キーはPC・CK優先、Layer③取込</li>
+      </ul>
+    </section>
+    <section>
+      <h2>不具合（クローズ済み）</h2>
+      <ul class="tight">
+        <li><strong>49617（重大）</strong>：入荷予定・非PC/CKで、同一キー（店×伝票×商品×発注日）の数量が未集計 → 修正・再テスト済・クローズ</li>
+        <li><strong>49618（一般）</strong>：入荷予定・非PC/CKで、空白伝票Noが「_」出力 → 修正・再テスト済・クローズ</li>
+        <li>起票11/30・解決12/01・クローズ12/02。残存0・収束率100％</li>
+        <li>仕様書上の「保留／対象外／無効」は今回0件</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>深掘り：発注スケジュール連携（Excelで説明）</h2>
+    <p style="margin:0 0 10px;font-size:14px;">
+      ここからはボードではなく、<strong>単体テスト仕様書_発注スケジュール連携S.xlsx</strong>を画面共有して説明します。
+      （実施結果は「04_テストケース」の結果列／「08_実施結果サマリ」。証跡は「単体テスト証跡_発注スケジュールS_20261127.xlsx」）
+    </p>
+    <table>
+      <thead>
+        <tr><th>Excelシート</th><th>説明で見せる内容</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>00_表紙・改訂履歴</td>
+          <td>IF名称＝発注スケジュール連携（Sinops-R6）。通常は基幹→クラウド、PC・CKは生鮮発注DB→クラウド。設計書 Ver1.6／PC・CK_SQL正本。Layer①＋Layer③</td>
+        </tr>
+        <tr>
+          <td>02_テスト観点表</td>
+          <td>機能ごとのケース配分（計47＝L①35＋L③12）。上流END取得→通常抽出→階層展開→22日展開→休日除外→通常txt→PC・CK一式→統合→ZIP→END→Layer③取込・リラン・バックアップ</td>
+        </tr>
+        <tr>
+          <td>04_テストケース</td>
+          <td>各行の「テスト項目」「期待結果」「結果」「備考」。結果＝全件OK（47／47）</td>
+        </tr>
+        <tr>
+          <td>08_実施結果サマリ</td>
+          <td>ケース47・OK47・保留0・NG0・無効0。消化率・合格率とも100％</td>
+        </tr>
+        <tr>
+          <td>07_不具合管理</td>
+          <td>起票行は空（本仕様書上の不具合なし。入荷予定の2件は別IFのバグ一覧で管理）</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin:12px 0 6px;font-size:13px;font-weight:700;color:var(--navy);">本IFの読み方</p>
+    <ul class="tight">
+      <li>ケース47＝Layer① 35＋Layer③ 12（Layer③も集計に含む）</li>
+      <li>対象外・無効・保留は0件。実施範囲はすべてOK</li>
+      <li>ZIP・END・件数ログ・正常終了・単独リラン・作業フォルダ・バックアップまでOK</li>
+    </ul>
+    <p class="foot">話の進め方は話術メモに従い、04を上から機能ブロック単位で「テスト項目→結果」を指差しながら説明します。</p>
+  </section>
+
+</div>
+</body>
+</html>
